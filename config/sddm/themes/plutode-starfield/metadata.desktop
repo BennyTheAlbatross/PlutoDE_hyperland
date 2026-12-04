@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=PlutoDE Starfield
+Description=PlutoDE cockpit login over the procedural starfield
+Type=sddm-theme
+Author=PlutoDE
+License=MIT
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=plutode-starfield
+Theme-API=2.0

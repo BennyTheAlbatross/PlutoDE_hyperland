@@ -1,0 +1,20 @@
+# status | package/capability | used by
+required | Hyprland 0.56+ | compositor and Lua configuration API
+required | Quickshell 0.3.1+ | bar, volume, power and help UI
+required | Rofi | Alt+Space and Start application launcher
+required | hyprpaper | persistent starfield/planet wallpapers
+required | hyprpolkitagent | graphical authentication
+required | alacritty | Alt+Enter terminal
+required | NetworkManager applet | network service and connection editor
+required | BlueZ and Blueman | Bluetooth service and manager
+required | CopyQ | persistent clipboard history
+required | PipeWire, WirePlumber and wpctl | audio control
+required | brightnessctl | laptop backlight keys
+required | hyprsunset | scheduled and manual Night Light
+required | Playerctl | media label and playback control
+required | Flameshot | Print region capture
+required | ImageMagick 7 | transparent overlay and wallpaper renderer
+required | JetBrains Mono | shell typography
+required | xdg-desktop-portal-hyprland | Wayland portal integration
+optional | Pavucontrol | full audio settings
+required | Nemo | classic GTK file manager and default folder handler

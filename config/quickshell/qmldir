@@ -1,0 +1,17 @@
+singleton Theme 1.0 Theme.qml
+singleton UiState 1.0 UiState.qml
+PlutoButton 1.0 PlutoButton.qml
+DockButton 1.0 DockButton.qml
+Bar 1.0 Bar.qml
+Dock 1.0 Dock.qml
+VolumeMenu 1.0 VolumeMenu.qml
+CommandCenter 1.0 CommandCenter.qml
+CodexMenu 1.0 CodexMenu.qml
+CalendarMenu 1.0 CalendarMenu.qml
+PowerMenu 1.0 PowerMenu.qml
+Help 1.0 Help.qml
+Background 1.0 Background.qml
+Starfield 1.0 Starfield.qml
+CockpitPanel 1.0 CockpitPanel.qml
+CockpitLabel 1.0 CockpitLabel.qml
+CockpitToggle 1.0 CockpitToggle.qml

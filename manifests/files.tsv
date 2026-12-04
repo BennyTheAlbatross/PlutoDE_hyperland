@@ -1,0 +1,12 @@
+repository_source	install_destination	notes
+config/hypr	$HOME/.config/hypr	Hyprland Lua config and current Hyprpaper configuration
+config/quickshell	$HOME/.config/quickshell	Complete PlutoDE shell
+config/rofi	$HOME/.config/rofi	Grey/teal beveled application launcher
+config/gtk/gtk-3.0	$HOME/.config/gtk-3.0	Original PlutoDE GTK 3 styling
+config/gtk/gtk-4.0	$HOME/.config/gtk-4.0	Original PlutoDE GTK 4 styling
+wallpapers/rendered	$HOME/Pictures/plutode/rendered	Ready-to-display workspace wallpapers
+wallpapers/overlays	$HOME/Pictures/plutode/overlays	Transparent reusable planet PNGs
+wallpapers/starfield.png	$HOME/Pictures/plutode/starfield.png	Persistent generated starfield
+assets/themes/Chicago95	$HOME/.themes/Chicago95	Blocky GTK2/3/4 theme with PlutoDE teal selection
+assets/icons/Chicago95	$HOME/.local/share/icons/Chicago95	Retro application and file icons
+assets/cursors/Chicago95_Standard_Cursors_Black	$HOME/.local/share/icons/Chicago95_Standard_Cursors_Black	Classic high-contrast pointer theme

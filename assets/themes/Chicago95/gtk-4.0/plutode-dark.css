@@ -1,0 +1,68 @@
+/* PlutoDE dark content surfaces; classic raised controls remain grey and teal. */
+window,
+.background {
+  color: #e6eeee;
+  background-color: #41484b;
+}
+
+.view,
+iconview,
+gridview,
+columnview,
+listview,
+treeview,
+textview,
+textview > text,
+entry,
+scrolledwindow > viewport {
+  color: #e6eeee;
+  background-color: #20282c;
+}
+
+.view:backdrop,
+iconview:backdrop,
+gridview:backdrop,
+columnview:backdrop,
+listview:backdrop,
+textview > text:backdrop,
+entry:backdrop {
+  color: #b7c2c4;
+  background-color: #293236;
+}
+
+.view:selected,
+iconview:selected,
+gridview > child:selected,
+columnview row:selected,
+listview row:selected,
+textview > text:selected,
+entry selection {
+  color: #f2ffff;
+  background-color: #008080;
+}
+
+sidebar,
+.sidebar,
+placessidebar,
+placessidebar row,
+placessidebar list,
+placessidebar viewport,
+#NemoPlacesSidebar,
+#NemoPlacesSidebar listview,
+.nemo-window .sidebar {
+  color: #e6eeee;
+  background-color: #343c3f !important;
+}
+
+#NemoPlacesSidebar row:hover,
+#NemoPlacesSidebar row:selected,
+placessidebar row:hover,
+placessidebar row:selected {
+  color: #f2ffff;
+  background-color: #008080 !important;
+}
+
+tooltip {
+  color: #e6eeee;
+  background-color: #20282c;
+}
