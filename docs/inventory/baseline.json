@@ -1,0 +1,3428 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-06",
+  "repository_head": "74df05f1f83cbfc2af485fb7be67456e7272048e",
+  "scope": "Audit evidence, not an installer or approved desired-state manifest",
+  "bindings_comparison": "Restricted Lua recorder expanded source loops; all live identity tuples match runtime; opaque runtime callback IDs excluded. Actions are source-derived, not exercised.",
+  "repository_bindings": [
+    {
+      "action": {
+        "args": "alacritty",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + Return",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "alacritty --class pluto-floating-terminal",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + Return",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.window.close"
+      },
+      "flags": {},
+      "key": "ALT + Q",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "~/.config/hypr/scripts/toggle-launcher.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "copyq toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + V",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/launch-yazi.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "allow_input_capture": true,
+        "description": "Open PlutoYazi",
+        "dont_inhibit": true
+      },
+      "key": "ALT + SHIFT + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-overlay.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "description": "Toggle transparent always-on-top window",
+        "transparent": true
+      },
+      "key": "SUPER + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/launch-yazi.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "allow_input_capture": true,
+        "description": "Open PlutoYazi",
+        "dont_inhibit": true
+      },
+      "key": "SUPER + SHIFT + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "description": "Toggle 50 percent window opacity",
+        "transparent": true
+      },
+      "key": "SUPER + SHIFT + B",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "description": "Toggle 50 percent opacity for fullscreen video",
+        "transparent": true
+      },
+      "key": "ALT + SHIFT + B",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-terminal-overlay.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + SHIFT + Return",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call cockpit toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "release": true
+      },
+      "key": "SUPER_L",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call power toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + CTRL + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call codex toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + CTRL + X",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "u"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + L",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "u",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + L",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "r"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + semicolon",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "r",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + semicolon",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "l"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + J",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "l",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + J",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "d"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + K",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "d",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + K",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "d"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + down",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": 20
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + down",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "u"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + up",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": -20
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + up",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "r"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + right",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 20,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + right",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "l"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + left",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": -20,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + left",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "preselect l",
+        "dispatcher": "hl.dsp.layout"
+      },
+      "flags": {},
+      "key": "ALT + H",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "preselect d",
+        "dispatcher": "hl.dsp.layout"
+      },
+      "flags": {},
+      "key": "ALT + V",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "action": "toggle",
+          "mode": "fullscreen"
+        },
+        "dispatcher": "hl.dsp.window.fullscreen"
+      },
+      "flags": {},
+      "key": "ALT + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.group.toggle"
+      },
+      "flags": {},
+      "key": "ALT + S",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.group.next"
+      },
+      "flags": {},
+      "key": "ALT + W",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "togglesplit",
+        "dispatcher": "hl.dsp.layout"
+      },
+      "flags": {},
+      "key": "ALT + E",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "action": "toggle"
+        },
+        "dispatcher": "hl.dsp.window.float"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "floating": true
+        },
+        "dispatcher": "hl.dsp.window.cycle_next"
+      },
+      "flags": {},
+      "key": "ALT + CTRL + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.group.prev"
+      },
+      "flags": {},
+      "key": "ALT + A",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 1
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 1",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 1
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 1",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 2
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 2",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 2
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 2",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 3
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 3",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 3
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 3",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 4
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 4",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 4
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 4",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 5
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 5",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 5
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 5",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 6
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 6",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 6
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 6",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 7
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 7",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 7
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 7",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 8
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 8",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 8
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 8",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 9
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 9",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 9
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 9",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 10
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 0",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 10
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 0",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "hyprctl reload",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + C",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs kill && qs",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + R",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call power toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + E",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call help toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + H",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "resize",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "ALT + R",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": -10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "L",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "right",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "semicolon",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": -10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "left",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": 10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "down",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": -10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "up",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": -10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "J",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": 10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "K",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": "reset",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "Return",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": "reset",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "escape",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": "reset",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "ALT + R",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.window.drag"
+      },
+      "flags": {
+        "mouse": true
+      },
+      "key": "ALT + mouse:272",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "mouse": true
+      },
+      "key": "ALT + mouse:273",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 10%+",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86AudioRaiseVolume",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86AudioLowerVolume",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true
+      },
+      "key": "XF86AudioMute",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true
+      },
+      "key": "XF86AudioMicMute",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "brightnessctl set 5%+",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86MonBrightnessUp",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "brightnessctl set 5%-",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86MonBrightnessDown",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "flameshot gui",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "Print",
+      "submap": ""
+    }
+  ],
+  "live_bindings": [
+    {
+      "action": {
+        "args": "alacritty",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + Return",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "alacritty --class pluto-floating-terminal",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + Return",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.window.close"
+      },
+      "flags": {},
+      "key": "ALT + Q",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "~/.config/hypr/scripts/toggle-launcher.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "copyq toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + V",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/launch-yazi.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "allow_input_capture": true,
+        "description": "Open PlutoYazi",
+        "dont_inhibit": true
+      },
+      "key": "ALT + SHIFT + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-overlay.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "description": "Toggle transparent always-on-top window",
+        "transparent": true
+      },
+      "key": "SUPER + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/launch-yazi.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "allow_input_capture": true,
+        "description": "Open PlutoYazi",
+        "dont_inhibit": true
+      },
+      "key": "SUPER + SHIFT + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "description": "Toggle 50 percent window opacity",
+        "transparent": true
+      },
+      "key": "SUPER + SHIFT + B",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "description": "Toggle 50 percent opacity for fullscreen video",
+        "transparent": true
+      },
+      "key": "ALT + SHIFT + B",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-terminal-overlay.sh",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + SHIFT + Return",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call cockpit toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "release": true
+      },
+      "key": "SUPER_L",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call power toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + CTRL + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call codex toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + CTRL + X",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "l"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + J",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "l",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + J",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "r"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + semicolon",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "r",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + semicolon",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "u"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + L",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "u",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + L",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "d"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + K",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "d",
+          "group_aware": true
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + K",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "u"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + up",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": -20
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + up",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "r"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + right",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 20,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + right",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "d"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + down",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": 20
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + down",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "direction": "l"
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + left",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": -20,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "ALT + SHIFT + left",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "preselect l",
+        "dispatcher": "hl.dsp.layout"
+      },
+      "flags": {},
+      "key": "ALT + H",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "preselect d",
+        "dispatcher": "hl.dsp.layout"
+      },
+      "flags": {},
+      "key": "ALT + V",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "action": "toggle",
+          "mode": "fullscreen"
+        },
+        "dispatcher": "hl.dsp.window.fullscreen"
+      },
+      "flags": {},
+      "key": "ALT + F",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.group.toggle"
+      },
+      "flags": {},
+      "key": "ALT + S",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.group.next"
+      },
+      "flags": {},
+      "key": "ALT + W",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "togglesplit",
+        "dispatcher": "hl.dsp.layout"
+      },
+      "flags": {},
+      "key": "ALT + E",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "action": "toggle"
+        },
+        "dispatcher": "hl.dsp.window.float"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "floating": true
+        },
+        "dispatcher": "hl.dsp.window.cycle_next"
+      },
+      "flags": {},
+      "key": "ALT + CTRL + SPACE",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.group.prev"
+      },
+      "flags": {},
+      "key": "ALT + A",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 1
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 1",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 1
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 1",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 2
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 2",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 2
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 2",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 3
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 3",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 3
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 3",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 4
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 4",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 4
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 4",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 5
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 5",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 5
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 5",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 6
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 6",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 6
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 6",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 7
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 7",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 7
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 7",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 8
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 8",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 8
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 8",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 9
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 9",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 9
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 9",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 10
+        },
+        "dispatcher": "hl.dsp.focus"
+      },
+      "flags": {},
+      "key": "ALT + 0",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "workspace": 10
+        },
+        "dispatcher": "hl.dsp.window.move"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + 0",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "hyprctl reload",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + C",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs kill && qs",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + R",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call power toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + E",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "qs ipc call help toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "ALT + SHIFT + H",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "resize",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "ALT + R",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": -10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "up",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "right",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "semicolon",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": -10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "left",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": -10,
+          "y": 0
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "J",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": 10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "down",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": -10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "L",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": {
+          "relative": true,
+          "x": 0,
+          "y": 10
+        },
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "repeating": true
+      },
+      "key": "K",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": "reset",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "Return",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": "reset",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "escape",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "args": "reset",
+        "dispatcher": "hl.dsp.submap"
+      },
+      "flags": {},
+      "key": "ALT + R",
+      "submap": "resize"
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.window.drag"
+      },
+      "flags": {
+        "mouse": true
+      },
+      "key": "ALT + mouse:272",
+      "submap": ""
+    },
+    {
+      "action": {
+        "dispatcher": "hl.dsp.window.resize"
+      },
+      "flags": {
+        "mouse": true
+      },
+      "key": "ALT + mouse:273",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 10%+",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86AudioRaiseVolume",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86AudioLowerVolume",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true
+      },
+      "key": "XF86AudioMute",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true
+      },
+      "key": "XF86AudioMicMute",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "brightnessctl set 5%+",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86MonBrightnessUp",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "brightnessctl set 5%-",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {
+        "locked": true,
+        "repeating": true
+      },
+      "key": "XF86MonBrightnessDown",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "flameshot gui",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "Print",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh increase",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + SHIFT + Up",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh decrease",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + SHIFT + Down",
+      "submap": ""
+    },
+    {
+      "action": {
+        "args": "/home/boon/.config/hypr/scripts/toggle-window-opacity.sh reset",
+        "dispatcher": "hl.dsp.exec_cmd"
+      },
+      "flags": {},
+      "key": "SUPER + SHIFT + O",
+      "submap": ""
+    }
+  ],
+  "runtime_bindings": [
+    {
+      "key": "Return",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "Return",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "Q",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(close)",
+      "description": ""
+    },
+    {
+      "key": "SPACE",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "V",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "F",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": true,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": "Open PlutoYazi"
+    },
+    {
+      "key": "F",
+      "keycode": 0,
+      "modmask": 64,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": "Toggle transparent always-on-top window"
+    },
+    {
+      "key": "F",
+      "keycode": 0,
+      "modmask": 65,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": true,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": "Open PlutoYazi"
+    },
+    {
+      "key": "B",
+      "keycode": 0,
+      "modmask": 65,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": "Toggle 50 percent window opacity"
+    },
+    {
+      "key": "B",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": "Toggle 50 percent opacity for fullscreen video"
+    },
+    {
+      "key": "Return",
+      "keycode": 0,
+      "modmask": 65,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "SUPER_L",
+      "keycode": 0,
+      "modmask": 64,
+      "submap": "",
+      "release": true,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "SPACE",
+      "keycode": 0,
+      "modmask": 68,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "X",
+      "keycode": 0,
+      "modmask": 68,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "L",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "L",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "semicolon",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "semicolon",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "J",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "J",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "K",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "K",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "up",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "up",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "down",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "down",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "left",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "left",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "right",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "right",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "H",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(layout)",
+      "description": ""
+    },
+    {
+      "key": "V",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(layout)",
+      "description": ""
+    },
+    {
+      "key": "F",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(fullscreen)",
+      "description": ""
+    },
+    {
+      "key": "S",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(toggle)",
+      "description": ""
+    },
+    {
+      "key": "W",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(next)",
+      "description": ""
+    },
+    {
+      "key": "E",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(layout)",
+      "description": ""
+    },
+    {
+      "key": "SPACE",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(float)",
+      "description": ""
+    },
+    {
+      "key": "SPACE",
+      "keycode": 0,
+      "modmask": 12,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(cycle_next)",
+      "description": ""
+    },
+    {
+      "key": "A",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(prev)",
+      "description": ""
+    },
+    {
+      "key": "1",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "1",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "2",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "2",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "3",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "3",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "4",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "4",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "5",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "5",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "6",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "6",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "7",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "7",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "8",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "8",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "9",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "9",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "0",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(focus)",
+      "description": ""
+    },
+    {
+      "key": "0",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(move)",
+      "description": ""
+    },
+    {
+      "key": "C",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "R",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "E",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "H",
+      "keycode": 0,
+      "modmask": 9,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "R",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(submap)",
+      "description": ""
+    },
+    {
+      "key": "up",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "semicolon",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "left",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "down",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "L",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "right",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "J",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "K",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "Return",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(submap)",
+      "description": ""
+    },
+    {
+      "key": "escape",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(submap)",
+      "description": ""
+    },
+    {
+      "key": "R",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "resize",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(submap)",
+      "description": ""
+    },
+    {
+      "key": "mouse:272",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": true,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(drag)",
+      "description": ""
+    },
+    {
+      "key": "mouse:273",
+      "keycode": 0,
+      "modmask": 8,
+      "submap": "",
+      "release": false,
+      "mouse": true,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(resize)",
+      "description": ""
+    },
+    {
+      "key": "XF86AudioRaiseVolume",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": true,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "XF86AudioLowerVolume",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": true,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "XF86AudioMute",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": true,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "XF86AudioMicMute",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": true,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "XF86MonBrightnessUp",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": true,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "XF86MonBrightnessDown",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": true,
+      "repeat": true,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "Print",
+      "keycode": 0,
+      "modmask": 0,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "Up",
+      "keycode": 0,
+      "modmask": 65,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "Down",
+      "keycode": 0,
+      "modmask": 65,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    },
+    {
+      "key": "O",
+      "keycode": 0,
+      "modmask": 65,
+      "submap": "",
+      "release": false,
+      "mouse": false,
+      "locked": false,
+      "repeat": false,
+      "non_consuming": false,
+      "auto_consuming": false,
+      "allow_input_capture": false,
+      "dispatcher": "HL.Dispatcher(exec_cmd)",
+      "description": ""
+    }
+  ],
+  "features": [
+    {
+      "id": "window-management",
+      "status": "registered",
+      "source": "config/hypr/hyprland.lua",
+      "notes": "Alt navigation, layout, floating, resize, workspaces"
+    },
+    {
+      "id": "opacity-controls",
+      "status": "live-only-extension",
+      "source": "~/.config/hypr/scripts/toggle-window-opacity.sh",
+      "notes": "87 live vs 84 repository bindings; step/reset controls"
+    },
+    {
+      "id": "terminal-overlay",
+      "status": "configured-not-exercised",
+      "source": "config/hypr/scripts/toggle-terminal-overlay.sh",
+      "notes": "special:terminal"
+    },
+    {
+      "id": "window-overlay",
+      "status": "configured-not-exercised",
+      "source": "config/hypr/scripts/toggle-window-overlay.sh",
+      "notes": "floating/pinned opacity and z-order"
+    },
+    {
+      "id": "starfield",
+      "status": "surface-observed",
+      "source": "config/quickshell/Background.qml",
+      "notes": "per-monitor canvas and planet crossfade"
+    },
+    {
+      "id": "wallpaper-fallback",
+      "status": "surface-observed",
+      "source": "config/hypr/hyprpaper.conf",
+      "notes": "Hyprpaper below Quickshell"
+    },
+    {
+      "id": "bar",
+      "status": "surface-observed",
+      "source": "config/quickshell/Bar.qml",
+      "notes": "32px bar; no tray renderer"
+    },
+    {
+      "id": "cockpit",
+      "status": "ipc-and-surface-observed",
+      "source": "config/quickshell/CommandCenter.qml",
+      "notes": "overlay; empty input mask when closed"
+    },
+    {
+      "id": "dock",
+      "status": "configured-not-mapped",
+      "source": "config/quickshell/Dock.qml",
+      "notes": "cockpit open and focused workspace empty"
+    },
+    {
+      "id": "launcher",
+      "status": "live-source-differs",
+      "source": "config/hypr/scripts/toggle-launcher.sh",
+      "notes": "live drun/run; repo window"
+    },
+    {
+      "id": "clipboard",
+      "status": "process-observed",
+      "source": "config/hypr/hyprland.lua",
+      "notes": "CopyQ"
+    },
+    {
+      "id": "screenshot",
+      "status": "registered-process-observed",
+      "source": "config/hypr/hyprland.lua",
+      "notes": "Print / Flameshot"
+    },
+    {
+      "id": "notifications",
+      "status": "service-observed",
+      "source": "external:mako.service",
+      "notes": "default theme/layer"
+    },
+    {
+      "id": "audio",
+      "status": "services-observed",
+      "source": "config/quickshell/VolumeMenu.qml",
+      "notes": "PipeWire/WirePlumber/wpctl/pactl"
+    },
+    {
+      "id": "network-bluetooth",
+      "status": "services-observed",
+      "source": "config/quickshell/CommandCenter.qml",
+      "notes": "NetworkManager/BlueZ"
+    },
+    {
+      "id": "tailscale",
+      "status": "service-observed-actions-not-tested",
+      "source": "config/quickshell/TailscaleMenu.qml",
+      "notes": "Taildrop and clipboard actions"
+    },
+    {
+      "id": "codex-menu",
+      "status": "ipc-observed-actions-not-tested",
+      "source": "config/quickshell/CodexMenu.qml",
+      "notes": "usage JSON and explicit prompt action"
+    },
+    {
+      "id": "calendar",
+      "status": "configured-not-opened",
+      "source": "config/quickshell/CalendarMenu.qml",
+      "notes": "focused-monitor panel"
+    },
+    {
+      "id": "help",
+      "status": "ipc-observed",
+      "source": "config/quickshell/Help.qml",
+      "notes": "manual reference has drift"
+    },
+    {
+      "id": "visualizer",
+      "status": "surface-observed-worker-absent",
+      "source": "~/.config/quickshell/AudioVisualizer.qml",
+      "notes": "Cava root cause unknown"
+    },
+    {
+      "id": "idle",
+      "status": "inactive",
+      "source": "~/.config/hypr/hypridle.conf",
+      "notes": "300s DPMS / 600s suspend only if started"
+    },
+    {
+      "id": "lock",
+      "status": "not-found",
+      "source": "external:locker",
+      "notes": "no configured lock action or observed locker"
+    },
+    {
+      "id": "night-light",
+      "status": "missing-dependency",
+      "source": "config/hypr/scripts/night-light.sh",
+      "notes": "hyprsunset absent; schedule caller absent"
+    },
+    {
+      "id": "logout",
+      "status": "missing-dependency",
+      "source": "config/quickshell/CommandCenter.qml",
+      "notes": "hyprshutdown absent"
+    },
+    {
+      "id": "browser",
+      "status": "missing-desktop-id",
+      "source": "config/quickshell/Dock.qml",
+      "notes": "com.brave.Browser.desktop missing in checked XDG application dirs"
+    },
+    {
+      "id": "system-tray",
+      "status": "historical-not-instantiated",
+      "source": "historical:Bar.qml",
+      "notes": "present in 191635/193758 backups"
+    },
+    {
+      "id": "gesture-launcher-overview",
+      "status": "dormant",
+      "source": "~/.config/quickshell/AppLauncher.qml",
+      "notes": "also SolarOverview; state and event producer absent"
+    },
+    {
+      "id": "power-panel-reboot",
+      "status": "dormant",
+      "source": "config/quickshell/PowerMenu.qml",
+      "notes": "toggle routed to cockpit"
+    },
+    {
+      "id": "sddm-theme",
+      "status": "installed-inactive",
+      "source": "config/sddm/themes/plutode-starfield",
+      "notes": "current login Ly"
+    },
+    {
+      "id": "yazi-helper-resolution",
+      "status": "path-risk-actions-not-tested",
+      "source": "external:~/.local/bin/plutoyazi-*",
+      "notes": "Bare command callers; observed compositor PATH lacks ~/.local/bin; launch-yazi prepends system paths only"
+    }
+  ],
+  "managed_entries": {
+    "live-only": 9,
+    "different": 8,
+    "same": 16798
+  },
+  "asset_symlinks": 11808,
+  "checks": {
+    "live_compositor_configerrors": "empty",
+    "hyprland_verify_config_repo": "config ok; verification socket diagnostic",
+    "hyprland_verify_config_live": "config ok; verification socket diagnostic",
+    "duplicate_live_binding_identities": 0,
+    "missing_direct_script_targets": 0,
+    "failed_user_units": 0,
+    "qml_lint": "partial/inconclusive; see AUDIT.md",
+    "shell_lua_python_syntax_checks": 34,
+    "final_live_file_signatures": "unchanged across 16815 mapped entries",
+    "final_runtime_binding_identities": "unchanged, 87",
+    "final_desktop_processes": "original Hyprland/Hyprpaper/Quickshell processes remained running",
+    "documentation_links_anchors_tables": "passed",
+    "git_diff_check": "passed",
+    "css_local_references_checked": 487,
+    "missing_css_local_references": 0
+  },
+  "limitations": [
+    "No shortcut action execution",
+    "No fullscreen/multimonitor/suspend tests",
+    "No private state captured",
+    "No live deployment or runtime edit"
+  ]
+}

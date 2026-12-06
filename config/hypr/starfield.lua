@@ -28,11 +28,14 @@ return {
     spawn_radius = 0.62,
     center_drift = 0.025,
 
+    -- Logical pixels, capped to the usable monitor area so scaled laptop displays
+    -- keep the full planet visible. These are independent of fallback PNG size.
+    planet_max_screen_fraction = 0.80,
     -- Maximum bounding-box size for each transparent planet overlay.
     planet_sizes = {
-        default = 852,
-        mercury = 1280,
-        jupiter = 1024,
-        saturn = 1280,
+        default = 480,
+        mercury = 640,
+        jupiter = 560,
+        saturn = 640,
     },
 }

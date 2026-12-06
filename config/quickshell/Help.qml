@@ -99,7 +99,7 @@ Scope {
                                 "Alt + Shift + Space         Toggle floating / tiled\n" +
                                 "Alt + left-drag              Move a window with the mouse\n" +
                                 "Alt + right-drag             Resize a window with the mouse\n" +
-                                "Alt + Shift + arrows        Nudge floating window 20 px\n" +
+                                "Alt + Shift + arrows        Move tiled window / nudge floating window\n" +
                                 "Alt + Shift + J / K / L / ; Move window in tiled layout\n" +
                                 "Alt + arrows / J K L ;      Focus window by direction\n" +
                                 "Alt + R, then arrows        Resize window in 10 px steps\n" +

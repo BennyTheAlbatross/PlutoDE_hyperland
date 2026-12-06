@@ -12,7 +12,7 @@ Scope {
             required property var modelData
             screen: modelData
             anchors { left: true; bottom: true }
-            margins { left: Math.max(0, Math.round((dock.screen.width - dock.implicitWidth) / 2)); bottom: 10 }
+            margins { left: Math.max(0, Math.round((dock.screen.width - dock.implicitWidth) / 2)); bottom: 0 }
             exclusionMode: ExclusionMode.Ignore
             aboveWindows: true
             implicitWidth: 166
@@ -61,7 +61,7 @@ Scope {
                     DockButton {
                         iconSource: "file://" + Quickshell.env("HOME") + "/.local/share/icons/Chicago95/apps/48/web-browser.png"
                         label: "Browser"
-                        onClicked: Quickshell.execDetached(["gtk-launch", "com.brave.Browser"])
+                        onClicked: Quickshell.execDetached(["gtk-launch", "brave-browser"])
                     }
                     DockButton {
                         iconSource: "file://" + Quickshell.env("HOME") + "/.local/share/icons/Chicago95/apps/48/system-file-manager.png"

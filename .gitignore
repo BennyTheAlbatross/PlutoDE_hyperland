@@ -1,3 +1,14 @@
 *.log
 .DS_Store
+__pycache__/
+*.py[cod]
+/.env
+/.env.*
+/.secrets/
+/secrets/
+/config/local/
+/config/hypr/local.lua
+*.pem
+*.p12
+*.pfx
 

@@ -6,10 +6,10 @@ gsettings set org.gnome.desktop.interface cursor-theme 'Chicago95_Standard_Curso
 gsettings set org.gnome.desktop.interface cursor-size 24
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
-xdg-mime default nemo.desktop inode/directory
-xdg-mime default nemo.desktop application/x-gnome-saved-search
-xdg-mime default com.brave.Browser.desktop x-scheme-handler/http
-xdg-mime default com.brave.Browser.desktop x-scheme-handler/https
-xdg-mime default com.brave.Browser.desktop text/html
+xdg-mime default org.gnome.Nautilus.desktop inode/directory
+xdg-mime default org.gnome.Nautilus.desktop application/x-gnome-saved-search
+xdg-mime default brave-browser.desktop x-scheme-handler/http
+xdg-mime default brave-browser.desktop x-scheme-handler/https
+xdg-mime default brave-browser.desktop text/html
 
 hyprctl setcursor Chicago95_Standard_Cursors_Black 24 >/dev/null 2>&1 || true

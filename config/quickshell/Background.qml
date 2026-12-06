@@ -15,7 +15,8 @@ Scope {
         frames_per_second: 30,
         spawn_radius: 0.62,
         center_drift: 0.025,
-        planet_sizes: { default: 852, mercury: 1280, jupiter: 1024, saturn: 1280 }
+        planet_max_screen_fraction: 0.80,
+        planet_sizes: { default: 480, mercury: 640, jupiter: 560, saturn: 640 }
     })
 
     Process {
@@ -64,22 +65,21 @@ Scope {
             function planetSize(id) {
                 const name = planetName(id)
                 const sizes = root.starConfig.planet_sizes || {}
-                return sizes[name] || sizes.default || 852
+                const preferred = sizes[name] || sizes.default || 480
+                const fraction = Math.max(0.1, Math.min(1, root.starConfig.planet_max_screen_fraction || 0.80))
+                return Math.min(preferred, Math.max(1, Math.min(width, height - 32)) * fraction)
             }
 
             function crossfade(id) {
                 const next = planetFor(id)
-                const size = planetSize(id)
                 if (firstLayerActive) {
                     second.source = next
-                    second.width = size
-                    second.height = size
+                    second.planetId = id
                     second.opacity = next ? 1 : 0
                     first.opacity = 0
                 } else {
                     first.source = next
-                    first.width = size
-                    first.height = size
+                    first.planetId = id
                     first.opacity = next ? 1 : 0
                     second.opacity = 0
                 }
@@ -97,7 +97,8 @@ Scope {
                 id: first
                 anchors.centerIn: parent
                 source: background.planetFor(background.workspaceId)
-                width: background.planetSize(background.workspaceId)
+                property int planetId: background.workspaceId
+                width: background.planetSize(planetId)
                 height: width
                 fillMode: Image.PreserveAspectFit
                 asynchronous: true
@@ -107,6 +108,9 @@ Scope {
             }
             Image {
                 id: second
+                property int planetId: background.workspaceId
+                width: background.planetSize(planetId)
+                height: width
                 anchors.centerIn: parent
                 fillMode: Image.PreserveAspectFit
                 asynchronous: true

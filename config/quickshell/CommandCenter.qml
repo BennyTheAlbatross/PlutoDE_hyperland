@@ -135,7 +135,7 @@ Scope {
                     spacing: 8
                     PlutoButton { text: "Power off"; onClicked: root.run(["systemctl","poweroff"]) }
                     PlutoButton { text: "Sleep"; onClicked: root.run(["systemctl","suspend"]) }
-                    PlutoButton { text: "Log off"; onClicked: root.run(["hyprshutdown"]) }
+                    PlutoButton { text: "Log off"; onClicked: root.run(["hyprctl", "dispatch", "exit"]) }
                     PlutoButton {
                         text: "Arch update"
                         onClicked: root.run(["alacritty","-e","bash","-lc","if command -v yay >/dev/null 2>&1; then yay -Syu; else sudo pacman -Syu; fi; read -r -p 'Press Enter to close…'"])

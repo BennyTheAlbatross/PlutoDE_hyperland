@@ -1,38 +1,55 @@
 # PlutoDE Hyprland
 
-A clean Hyprland 0.56+ and Quickshell 0.3.1+ recreation of PlutoDE's customized i3 desktop. It is an independent implementation with no inherited shell code, branding, dependencies, or machine-specific monitor settings.
+Pluto DE is a personal Hyprland and Quickshell desktop derived from the interaction design of PlutoDE i3. It combines Alt-based window controls, ten planetary workspaces, a procedural starfield, a retro grey/teal shell, and Chicago95 application styling.
 
-## What was translated
+**Deployment status:** repository and live configurations have been reconciled into Git, and the requested keybinding, planet sizing and bar placement updates are managed as reviewed file-level changes. Live files remain independent copies. `pluto` provides a plan/apply interface and stores its baseline and recovery journal under `~/.local/state/pluto`.
 
-- Alt remains the main modifier and the i3 navigation, movement, workspace, fullscreen, floating, resize, clipboard, screenshot, reload, help and logout bindings are retained.
-- Hyprland's smart dwindle layout replaces the i3 IPC autotiling listener.
-- Ten named workspaces remain Mercury through Sol. Workspaces 1–9 select their planet.
-- Quickshell provides one 32-pixel top shell: Start, active named workspaces, focused application, layout/close buttons, media, audio, Bluetooth, Wi-Fi, clipboard, battery, tray, clock and power.
-- The Command Center groups Wi-Fi and Bluetooth toggles and connection details, brightness and volume sliders, battery state, settings shortcuts, and a 3500 K Night Light. Night Light automatically runs from 18:00 until 06:00 and can still be overridden manually until the next boundary.
-- Every interactive shell surface uses the square raised/sunken light-and-shadow button treatment requested for PlutoDE.
-- The exact Windows-98 teal palette is retained: `#a8a8a8`, `#ffffff`, `#808080`, `#000000`, `#008080`, `#909090`, `#d0d0d0`, and `#800000`.
-- The original planetary black fields are converted into transparent PNG overlays. Quickshell places them over a slow, procedural Windows XP-style starfield configured in `~/.config/hypr/starfield.lua`. Static rendered wallpapers remain available as a Hyprpaper fallback.
-- The optional `plutode-starfield` SDDM theme carries the same star and cloud atmosphere onto the login screen. Install it with `sudo scripts/install-sddm-theme.sh`; the installer backs up any previous PlutoDE theme/config before switching SDDM.
-- Nemo is the default file manager. GTK 3 and GTK 4 use a teal-adjusted Chicago95 theme, the Chicago95 retro icon set, and the crisp black Chicago95 cursor.
+## Desktop
 
-## Install
+- Hyprland uses Lua configuration and the dwindle layout; the live machine runs 0.57.2.
+- Quickshell 0.3.2 renders the animated starfield, workspace planets, a 32-pixel top bar, a conditional dock, and the cockpit, calendar, audio, Tailscale, Codex and help interfaces.
+- Workspaces 1–9 are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto; 10 is Sol. Sol shows the procedural background without a planet.
+- Alt controls navigation, movement, workspaces, fullscreen, floating, resizing, clipboard history and screenshots. See the [hotkey reference](docs/HOTKEYS.md).
+- The shell palette remains `#a8a8a8`, `#ffffff`, `#808080`, `#000000`, `#008080`, `#909090`, `#d0d0d0` and `#800000`, with square raised/sunken controls. Rofi, GTK and cockpit-specific colours have separate definitions.
+- Quickshell draws transparent planet assets over a procedural starfield. Hyprpaper runs underneath as a static fallback. Original photographs and generated overlays/renderings are retained.
+- The cockpit groups network, Bluetooth, sound, brightness, media, battery and system actions. Logout uses Hyprland's built-in exit dispatch. Night Light still calls `hyprsunset`, which is not installed; no dependency was added.
+- The deployed dock and file-manager MIME defaults select Nautilus. PlutoYazi opens through separate hotkeys. The optional SDDM theme is installed but inactive: this machine logs in through Ly.
 
-Review the current Arch dependency list in `manifests/packages.arch.txt`, then preview the safe installer:
+## Installation
+
+Read [deployment and recovery](docs/DEPLOYMENT.md) first. The historical dependency manifests are useful starting points, but are incomplete; consult the [dependency audit](docs/ARCHITECTURE.md#dependencies). The advertised baseline is Hyprland 0.56+ and Quickshell 0.3.1+; validate the actual installed versions before deployment.
+
+The legacy installer is retained for fresh installations, but it replaces whole roots and is not the update path for this existing desktop. For managed file-level work use `pluto`:
 
 ```bash
 ./install.sh --dry-run --non-interactive
 ```
 
-Install in copy mode:
+`./pluto status` and `./pluto diff` are read-only. `deploy` and `import` first write a plan; review it and its diff, then apply with `--apply`. Managed files/links are handled individually, concurrent changes are refused, snapshots are retained in private state, and `rollback` accepts a completed deployment transaction ID. No command reloads the desktop, installs packages, commits or pushes.
 
-```bash
-./install.sh
-```
+The `pluto` manager is an initial implementation: generated assets and machine override layering are not handled yet. See [deployment documentation](docs/DEPLOYMENT.md) for its workflow and limits.
 
-Existing managed paths are backed up under `~/.local/state/PlutoDE-Hyprland/backups/`. Use `--symlink` for dotfile development. The installer does not uninstall packages; the old i3-only packages are simply absent from this project's dependency manifest.
+The optional `scripts/install-sddm-theme.sh` requires root and replaces SDDM theme/config paths after backups. It does not switch the active display-manager service. Theme source attribution and licenses remain in [third_party/Chicago95](third_party/Chicago95/README.md).
 
-GTK applications that were already open must be restarted after installation. Theme and icon sources and licenses are recorded in `third_party/Chicago95/`.
+## Everyday development
 
-## Current-version design
+1. Read [AGENTS.md](AGENTS.md), then the relevant architecture/file documentation.
+2. Check `git status --short --branch` and `./pluto status`; review source/live differences. Keep machine state and credentials out of Git.
+3. Make a small repository change that preserves existing features. Import intentional live-only customizations through a reviewed `pluto import` plan.
+4. Run `./pluto doctor` and review [non-disruptive checks](docs/TROUBLESHOOTING.md#before-deployment). Update documentation, changelog and hotkey reference as applicable.
+5. Generate a `pluto deploy --plan /tmp/pluto-plan.json` plan for selected paths, inspect `pluto diff`, then explicitly apply the reviewed plan. The manager does not reload services or push commits.
 
-`config/hypr/hyprland.lua` deliberately uses the Lua configuration, dispatcher and event APIs introduced as the primary format in Hyprland 0.55. Quickshell uses its native Hyprland, SystemTray, UPower, desktop-entry, process and IPC APIs. No deprecated Hyprland configuration format is included.
+## Documentation
+
+| Document | Use |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Components, startup, communication and dependencies |
+| [Hotkeys](docs/HOTKEYS.md) | Concise desktop and configured application shortcuts |
+| [Files](docs/FILES.md) | Repository/live mapping, ownership, generated files and reload requirements |
+| [Visual layers](docs/VISUAL_LAYERS.md) | Rendering order and which file changes each visual |
+| [Deployment](docs/DEPLOYMENT.md) | Legacy installer, file-level `pluto` workflow, backups and recovery |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Read-only diagnostics, validation and recovery |
+| [Audit](docs/AUDIT.md) | Severity-ranked findings, history, uncertainty and audit scope |
+| [Changelog](CHANGELOG.md) | Reviewed project changes and conventions |
+
+The audit documentation distinguishes observed runtime state, source-derived behaviour and proposals from this implementation.

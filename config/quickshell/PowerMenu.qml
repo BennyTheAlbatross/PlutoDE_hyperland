@@ -28,7 +28,7 @@ Scope {
                     PlutoButton { Layout.fillWidth: true; text: "Suspend"; onClicked: Quickshell.execDetached(["systemctl", "suspend"]) }
                     PlutoButton { Layout.fillWidth: true; text: "Reboot"; onClicked: Quickshell.execDetached(["systemctl", "reboot"]) }
                     PlutoButton { Layout.fillWidth: true; text: "Shutdown"; onClicked: Quickshell.execDetached(["systemctl", "poweroff"]) }
-                    PlutoButton { Layout.fillWidth: true; text: "Logout"; onClicked: Quickshell.execDetached(["hyprshutdown"]) }
+                    PlutoButton { Layout.fillWidth: true; text: "Logout"; onClicked: Quickshell.execDetached(["hyprctl", "dispatch", "exit"]) }
                     PlutoButton { text: "X"; onClicked: UiState.powerOpen = false }
                 }
             }

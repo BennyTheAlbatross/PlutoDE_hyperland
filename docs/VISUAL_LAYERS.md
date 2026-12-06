@@ -1,0 +1,105 @@
+# Visual layers and edit guide
+
+[Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Files](FILES.md) · [Audit](AUDIT.md)
+
+## Observed rendering stack
+
+The 2026-12-06 runtime snapshot had one `eDP-1` monitor: 1920×1080 at scale 1.5, giving 1280×720 logical coordinates. `hyprctl -j layers` reported Hyprpaper in level 0, two Quickshell surfaces in level 1, the 32-pixel bar in level 2, and the cockpit's 1280×688 surface in level 3. No menus or notification surface were opened for inspection.
+
+```mermaid
+flowchart BT
+  paper[Background layer 0: Hyprpaper static planet]
+  bottom[Bottom layer 1: Quickshell black background, stars, planet; audio visualizer]
+  windows[Ordinary tiled / floating application windows]
+  top[Top layer 2: bar, mapped menus, conditional dock, Mako defaults]
+  overlay[Overlay layer 3: cockpit and help; bar while cockpit open]
+  paper --> bottom --> windows --> top --> overlay
+```
+
+This is a layer-order model, not an unconditional ordering above fullscreen. Hyprland applies separate fullscreen policy; see below. Ordering of two surfaces in the same layer is not determined by QML `z`. QML `z` orders siblings inside one surface.
+
+| Surface | Process, file and layer | Geometry/input and activation |
+|---|---|---|
+| Static fallback wallpaper | `hyprpaper`, `hyprpaper.conf`, Background/0 (observed) | Whole monitor; initial Mercury, then workspace callback |
+| Animated wallpaper | `qs`, `Background.qml`, Bottom/1 (observed; `aboveWindows: false`) | One full-screen black surface per monitor, ignores reserved zones |
+| Starfield and planet | `Starfield.qml` and two `Image` items inside Background | Canvas/clouds first, images above it; image opacity crossfade 550 ms |
+| Audio spectrum | `qs`, live-only `AudioVisualizer.qml`, explicit Bottom/1 (observed) | Bottom 140 logical pixels, transparent, empty input mask; no keyboard; one default-screen instance |
+| Top bar | `Bar.qml`, explicit Top/2, switches to Overlay/3 with cockpit | One per screen, 32 logical pixels, reserves 32 pixels; hide/remap on cockpit state change |
+| Dock | `Dock.qml`, `aboveWindows: true` (Top by PanelWindow mapping; not mapped at snapshot) | 166×54 at bottom centre per screen, no reserved zone; only while cockpit open and focused workspace has zero windows |
+| Cockpit | `CommandCenter.qml`, explicit Overlay/3 (observed even when closed) | Focused monitor, top margin 32, no exclusion; empty input mask while closed, exclusive keyboard focus while open |
+| Help | `Help.qml`, explicit Overlay/3 | Focused monitor, full-screen input region when open; non-focusable; click outside/Close/Alt+Shift+H dismisses |
+| Volume, calendar, Tailscale, Codex | Corresponding `*Menu.qml`, `aboveWindows: true` | Configured top-level panels on focused monitor, no exclusion, focusable; map only when their UiState flag is true |
+| PowerMenu | `PowerMenu.qml`, top panel | Configured but its `powerOpen` flag is never opened by the normal toggle path |
+| Notifications | `mako`, installed default `layer=top` | No user/system Mako config found; no notification mapped in snapshot; default documented by installed `mako(5)` |
+| Rofi | Separate launcher process; not mapped during audit | Live script explicitly supplies `plutode.rasi`; exact mapped layer/fullscreen behaviour not measured |
+| AppLauncher / SolarOverview | Live-only QML, explicit Overlay | Dormant: not instantiated. Type registration does not create surfaces |
+| Terminal/window overlays | Alacritty/selected application, not layer-shell | Special workspace or floating/pinned window; compositor rules and scripts determine opacity/stacking |
+| SDDM starfield | Separate greeter Qt scene | Inactive; not a layer in the user's Hyprland session |
+
+All Quickshell `PanelWindow` instances here use Wayland layer-shell in this session. Controls, canvases, images and tooltips inside them are not independent compositor layers. Tailscale's native file picker may be a separate application/portal dialog; it was not opened.
+
+## Wallpaper ownership and precedence
+
+Two processes render desktop backgrounds, but on different layers. Hyprpaper renders `~/Pictures/plutode/rendered/<planet>.png` on Background. Quickshell's opaque black Bottom surface covers it and renders procedural stars/clouds plus `~/Pictures/plutode/overlays/<planet>.png`. Therefore changing Hyprpaper alone normally does not change the visible animated desktop. It becomes visible if the Quickshell background is absent.
+
+`Background.qml` has fallback settings. Its startup Process runs `read-starfield-config.lua` against `~/.config/hypr/starfield.lua`; the returned table is merged over the defaults with `Object.assign`. A failed parse leaves defaults and a warning. A nested `planet_sizes` table is replaced as a whole by that shallow merge, with per-planet/default fallbacks in `planetSize()`. The reader executes the Lua return-table file; it is trusted code, not an inert data parser.
+
+`Starfield.qml` uses a Qt Canvas timer and time-based movement. The tuning is 90 stars, speed 0.018, brightness 0.64 and 30 frames/second, with three subtle clouds. `enabled=false` disables that procedural drawing; it does not remove Background's black surface or reveal Hyprpaper. Planet images are centered and capped to 80% of the smaller logical screen dimension (with 32 pixels reserved vertically). Current configured maximums are 480 logical pixels by default, 640 for Mercury and Saturn, and 560 for Jupiter. These replace the audited live values of 852/1280/1024/1280.
+
+Each Background uses its own monitor's active workspace. IDs 1–9 select planets; 10 and special/out-of-range workspaces have no planet image. Hyprpaper's separate `workspace.active` callback has an empty output selector and no workspace-10 update. Multi-monitor fallback consistency is therefore unverified and structurally different from Quickshell's per-monitor implementation.
+
+`scripts/render-wallpapers.sh` generates transparent overlays and static composites from `wallpapers/source/*.jpg` plus the existing `wallpapers/starfield.png`. It does **not** generate that static starfield itself. It writes tracked output files and is called by non-dry-run installation. The Qt procedural animation is unrelated to the static PNG generation.
+
+## Window effects and fullscreen
+
+`config/hypr/hyprland.lua` defines square corners, 2-pixel borders, 10-pixel inner/6-pixel outer gaps, active opacity 0.95, inactive 0.85 and fullscreen 1.0. Blur and compositor animations are disabled. Shadows are enabled with range 8, render power 3, colour `0x40000000`, offset −5/−5. Application alpha can multiply with compositor opacity; the defaults are not necessarily the final perceived transparency.
+
+The `opaque-fullscreen` window rule sets `1.0 1.0`; the later class-specific terminal-overlay rule sets 0.68, floating/fullscreen and `special:terminal silent`. The terminal overlay is shown/hidden through `togglespecialworkspace`. The ordinary window-overlay script floats and pins a window, raises its z-order and requests 0.8 override opacity. It is not a true layer-shell always-on-top surface and cannot promise to appear above all compositor overlays.
+
+The live opacity script independently sets active, inactive and fullscreen properties with override flags. Its toggle moves between 50% and 100%; increase/decrease use 10-point steps, bounded to 10–100. Reset means explicit 100%, **not** restoration of configured 95/85 defaults. Its state directory differs from the older repository script. The other overlay script still uses an older combined opacity-string form; API behaviour and interaction with the new script were not exercised. Treat their independent saved states as a conflict risk.
+
+`layers.allow_new_top_layers_over_existing_fullscreen=false` is explicit. Newly mapped Top panels may consequently be suppressed over existing fullscreen applications. Cockpit uses Overlay and remains mapped with drawing/input toggled; Help explicitly uses Overlay. The bar moves to Overlay with the cockpit, then back to Top. `direct_scanout=0` is configured. Do not equate compositor animations being off with all desktop animation being off: Quickshell canvas timers, planet crossfades and spectrum animations remain active.
+
+## Monitor and focus behaviour
+
+The compositor uses `output=""`, preferred mode, automatic position and automatic scale; no connector-specific monitor rule exists. The bar and background instantiate per monitor. The bar lists that monitor's active workspaces; focused application controls only show on the focused monitor. Menus follow the focused monitor.
+
+The dock is duplicated per monitor but tests `Hyprland.focusedWorkspace`, so its visibility can depend on a different monitor. AudioVisualizer has no screen loop or screen assignment. These limitations were identified in source; only one monitor was available, so multi-monitor interaction was not tested.
+
+## Theme propagation
+
+There is no shared generated theme pipeline. `Theme.qml` is the Quickshell singleton for common colours, font and bevels. Cockpit metal beams/cyan text and AudioVisualizer purple/blue gradients have additional literals. Rofi declares a separate darker palette. Hyprland borders and shadows have independent literals.
+
+`appearance.sh` writes GNOME interface settings and cursor selection. GTK `settings.ini` files select Chicago95, JetBrains Mono 11 and a fixed `gtk-xft-dpi=122880` (120 DPI); that value is a machine/profile candidate, not auto-derived from the monitor. GTK3/4 theme CSS and `plutode-dark.css` come from `.themes/Chicago95`; per-user `gtk.css` imports `colors.css`, with GTK3 additionally carrying old XFCE/Whisker selectors. `colors.css` contains Breeze definitions. GTK CSS selector/provider precedence and individual application styling determine the result; changing Theme.qml cannot recolour GTK, Rofi or Mako. Libadwaita/application styling may differ; no blanket consistency is claimed.
+
+The SDDM theme separately reads `theme.conf`, not the user's `starfield.lua`. `/etc/sddm.conf.d/90-plutode-theme.conf` and `kde_settings.conf` name different themes. Because SDDM is inactive, no effective greeter theme was observed; resolve that conflict before switching display managers.
+
+## Where to edit
+
+Paths below are repository paths unless explicitly live-only. Check drift with `./pluto status`; repository edits do not affect runtime until a reviewed file-level `./pluto deploy` apply.
+
+| Desired change | Exact source |
+|---|---|
+| Star count/speed/clouds/planet sizing | `config/hypr/starfield.lua` (caps and screen fraction); `config/quickshell/Background.qml` (screen-aware clamp) |
+| Star shapes, animation algorithm, cloud painting | `config/quickshell/Starfield.qml` |
+| Planet selection, monitor mapping, crossfade, black background | `config/quickshell/Background.qml` |
+| Original planet artwork | `wallpapers/source/*.jpg`; then review generator outputs |
+| Static fallback and workspace update behaviour | `config/hypr/hyprpaper.conf` and workspace callback in `config/hypr/hyprland.lua` |
+| Bar contents, size, clock, workspace buttons, centered focused-app controls, layering | `config/quickshell/Bar.qml` |
+| Dock entries and empty-workspace visibility | `config/quickshell/Dock.qml` (live selects Nautilus) |
+| Cockpit geometry, telemetry/control layout | `config/quickshell/CommandCenter.qml`; telemetry in `config/hypr/scripts/cockpit-status.py` |
+| Shell menu visibility and mutual exclusion | `config/quickshell/UiState.qml` |
+| Shared colours/font/bevels | `Theme.qml`, `PlutoButton.qml`, `DockButton.qml`, `CockpitPanel.qml`, `CockpitLabel.qml`, `CockpitToggle.qml` under `config/quickshell/` |
+| Individual popups | `CalendarMenu.qml`, `VolumeMenu.qml`, `TailscaleMenu.qml`, `CodexMenu.qml`, `Help.qml`, `PowerMenu.qml` under `config/quickshell/` |
+| Spectrum visuals/input | `config/quickshell/AudioVisualizer.qml` and `config/cava/quickshell.conf`; imported into Git, worker still requires diagnosis |
+| Launcher appearance/action | `config/rofi/plutode.rasi` and `config/hypr/scripts/toggle-launcher.sh` (drift) |
+| Window opacity, blur, shadows, gaps, rules | `config/hypr/hyprland.lua`; runtime override scripts under `config/hypr/scripts/` |
+| GTK styling and cursor/icons | `config/gtk/`, `assets/themes/Chicago95/`, `assets/icons/Chicago95/`, `assets/cursors/Chicago95_Standard_Cursors_Black/` |
+| Login screen | `config/sddm/themes/plutode-starfield/` only for SDDM; current Ly uses external `/etc/ly/config.ini` |
+| Notifications | No project source yet; future managed Mako config needs explicit adoption |
+
+## Future visual work — proposal
+
+Extend the existing Background/Starfield composition for animated wallpapers instead of adding another opaque background process. Keep a single owner of the visible desktop surface and make the fallback explicit. Place desktop visualisations on a Bottom surface with a deliberate empty input mask, bounded frame rate and per-monitor policy; the live AudioVisualizer is a starting point only after its lifecycle failure and source ownership are resolved.
+
+Add new shell interfaces as QML components under `config/quickshell`, register needed types in `qmldir`, instantiate them in `shell.qml`, define their `UiState` lifecycle and IPC targets, and choose layer/keyboard/exclusion policy explicitly. Reusing the dormant launcher/overview requires restoring the missing state properties and event producer together; simply adding their names to `shell.qml` is incomplete. Test fullscreen, empty workspaces and multiple-monitor focus before approving deployment. No such changes were made in this audit.

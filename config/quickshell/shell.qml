@@ -13,4 +13,5 @@ ShellRoot {
     CalendarMenu {}
     PowerMenu {}
     Help {}
+    AudioVisualizer {}
 }

@@ -3,6 +3,7 @@ singleton UiState 1.0 UiState.qml
 PlutoButton 1.0 PlutoButton.qml
 DockButton 1.0 DockButton.qml
 Bar 1.0 Bar.qml
+TailscaleMenu 1.0 TailscaleMenu.qml
 Dock 1.0 Dock.qml
 VolumeMenu 1.0 VolumeMenu.qml
 CommandCenter 1.0 CommandCenter.qml
@@ -15,3 +16,6 @@ Starfield 1.0 Starfield.qml
 CockpitPanel 1.0 CockpitPanel.qml
 CockpitLabel 1.0 CockpitLabel.qml
 CockpitToggle 1.0 CockpitToggle.qml
+AppLauncher 1.0 AppLauncher.qml
+SolarOverview 1.0 SolarOverview.qml
+AudioVisualizer 1.0 AudioVisualizer.qml

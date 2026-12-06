@@ -68,7 +68,7 @@ Scope {
 
             Rectangle {
                 id: leftSegment
-                x: 3; y: 2; width: leftCluster.width + focusedWindow.width + 12; height: 28
+                x: 3; y: 2; width: leftCluster.width + 12; height: 28
                 color: Theme.face; border.width: 1; border.color: Theme.teal; z: -1
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 2 }
@@ -138,65 +138,65 @@ Scope {
 
             }
 
-            Rectangle {
-                id: focusedWindow
-                readonly property var workspaceWindows: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.toplevels.values : []
-                readonly property var focusedApp: workspaceWindows.find(window => window.activated) || null
-                readonly property string appName: applicationName(focusedApp)
-                readonly property bool onThisScreen: focusedApp !== null
-                    && appName.length > 0
-                    && Hyprland.focusedMonitor !== null
-                    && Hyprland.focusedMonitor.name === bar.screen.name
-                visible: onThisScreen
-                x: leftCluster.x + leftCluster.width + 3
-                anchors.verticalCenter: parent.verticalCenter
-                width: visible ? titleContents.implicitWidth + 6 : 0
-                height: 24
-                color: Theme.teal
-                border.width: 1
-                border.color: Theme.dark
-
-                Row {
-                    id: titleContents
-                    anchors { left: parent.left; leftMargin: 3; verticalCenter: parent.verticalCenter }
-                    spacing: 4
-                    Image {
-                        width: 15; height: 15
-                        anchors.verticalCenter: parent.verticalCenter
-                        source: applicationIcon(focusedWindow.appName)
-                        sourceSize: Qt.size(15, 15)
-                    }
-                    Text {
-                        width: Math.min(145, implicitWidth)
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: focusedWindow.appName
-                        color: Theme.light
-                        font.family: Theme.font
-                        font.bold: true
-                        font.pixelSize: 12
-                        elide: Text.ElideRight
-                    }
-                    PlutoButton {
-                        width: 18; height: 18; padding: 0; iconSize: 18
-                        text: ""
-                        iconSource: Qt.resolvedUrl("icons/float-window.svg")
-                        Accessible.name: "Toggle floating"
-                        onClicked: Hyprland.dispatch("hl.dsp.window.float({ action = 'toggle' })")
-                    }
-                    PlutoButton {
-                        width: 18; height: 18; padding: 0; iconSize: 18
-                        text: ""
-                        iconSource: Qt.resolvedUrl("icons/close-window.svg")
-                        Accessible.name: "Close window"
-                        onClicked: Hyprland.dispatch("hl.dsp.window.close()")
-                    }
-                }
-            }
 
             Row {
                 id: centerCluster
                 anchors.centerIn: parent
                 spacing: 3
+
+                Rectangle {
+                    id: focusedWindow
+                    readonly property var workspaceWindows: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.toplevels.values : []
+                    readonly property var focusedApp: workspaceWindows.find(window => window.activated) || null
+                    readonly property string appName: applicationName(focusedApp)
+                    readonly property bool onThisScreen: focusedApp !== null
+                        && appName.length > 0
+                        && Hyprland.focusedMonitor !== null
+                        && Hyprland.focusedMonitor.name === bar.screen.name
+                    visible: onThisScreen
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: visible ? titleContents.implicitWidth + 6 : 0
+                    height: 24
+                    color: Theme.teal
+                    border.width: 1
+                    border.color: Theme.dark
+
+                    Row {
+                        id: titleContents
+                        anchors { left: parent.left; leftMargin: 3; verticalCenter: parent.verticalCenter }
+                        spacing: 4
+                        Image {
+                            width: 15; height: 15
+                            anchors.verticalCenter: parent.verticalCenter
+                            source: applicationIcon(focusedWindow.appName)
+                            sourceSize: Qt.size(15, 15)
+                        }
+                        Text {
+                            width: Math.min(145, implicitWidth)
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: focusedWindow.appName
+                            color: Theme.light
+                            font.family: Theme.font
+                            font.bold: true
+                            font.pixelSize: 12
+                            elide: Text.ElideRight
+                        }
+                        PlutoButton {
+                            width: 18; height: 18; padding: 0; iconSize: 18
+                            text: ""
+                            iconSource: Qt.resolvedUrl("icons/float-window.svg")
+                            Accessible.name: "Toggle floating"
+                            onClicked: Hyprland.dispatch("hl.dsp.window.float({ action = 'toggle' })")
+                        }
+                        PlutoButton {
+                            width: 18; height: 18; padding: 0; iconSize: 18
+                            text: ""
+                            iconSource: Qt.resolvedUrl("icons/close-window.svg")
+                            Accessible.name: "Close window"
+                            onClicked: Hyprland.dispatch("hl.dsp.window.close()")
+                        }
+                    }
+                }
 
                 PlutoButton {
                     id: clockButton

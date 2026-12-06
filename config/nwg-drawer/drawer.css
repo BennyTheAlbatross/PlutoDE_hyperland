@@ -1,0 +1,108 @@
+/* PlutoDE: classic grey, square geometry, teal selection. */
+* {
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    color: #000000;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window {
+    background-color: rgba(168, 168, 168, 0.97);
+    border: 2px solid #000000;
+}
+
+entry {
+    min-height: 36px;
+    margin: 12px 18px;
+    padding: 4px 10px;
+    color: #000000;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    border-top-color: #808080;
+    border-left-color: #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    caret-color: #008080;
+}
+
+entry:focus {
+    border-color: #008080;
+}
+
+button {
+    min-width: 104px;
+    min-height: 88px;
+    margin: 3px;
+    padding: 8px;
+    color: #000000;
+    background-image: none;
+    background-color: #a8a8a8;
+    border: 2px solid #000000;
+    border-top-color: #ffffff;
+    border-left-color: #ffffff;
+    border-right-color: #808080;
+    border-bottom-color: #808080;
+}
+
+button:hover,
+button:focus {
+    color: #ffffff;
+    background-color: #008080;
+    border-color: #000000;
+}
+
+button:active,
+button:checked {
+    color: #ffffff;
+    background-color: #008080;
+    border-top-color: #808080;
+    border-left-color: #808080;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+button image {
+    background: transparent;
+}
+
+#category-button {
+    min-height: 26px;
+    min-width: 72px;
+    margin: 4px 2px;
+    padding: 3px 8px;
+}
+
+#pinned-box {
+    padding: 8px 12px;
+    border-bottom: 2px solid #808080;
+}
+
+#files-box {
+    margin: 8px 12px;
+    padding: 8px;
+    background-color: #909090;
+    border: 1px solid #000000;
+}
+
+#math-label {
+    padding: 8px;
+    color: #ffffff;
+    background-color: #008080;
+    border: 2px solid #000000;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+scrollbar trough {
+    min-width: 14px;
+    background-color: #909090;
+    border: 1px solid #000000;
+}
+
+scrollbar slider {
+    min-width: 12px;
+    background-color: #008080;
+    border: 1px solid #000000;
+}

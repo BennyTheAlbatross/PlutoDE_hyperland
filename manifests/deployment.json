@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "roots": [
+    {
+      "source": "config/hypr",
+      "target": ".config/hypr"
+    },
+    {
+      "source": "config/quickshell",
+      "target": ".config/quickshell"
+    },
+    {
+      "source": "config/rofi",
+      "target": ".config/rofi"
+    },
+    {
+      "source": "config/gtk/gtk-3.0",
+      "target": ".config/gtk-3.0"
+    },
+    {
+      "source": "config/gtk/gtk-4.0",
+      "target": ".config/gtk-4.0"
+    },
+    {
+      "source": "wallpapers/rendered",
+      "target": "Pictures/plutode/rendered"
+    },
+    {
+      "source": "wallpapers/overlays",
+      "target": "Pictures/plutode/overlays"
+    },
+    {
+      "source": "wallpapers/starfield.png",
+      "target": "Pictures/plutode/starfield.png"
+    },
+    {
+      "source": "assets/themes/Chicago95",
+      "target": ".themes/Chicago95"
+    },
+    {
+      "source": "assets/icons/Chicago95",
+      "target": ".local/share/icons/Chicago95"
+    },
+    {
+      "source": "assets/cursors/Chicago95_Standard_Cursors_Black",
+      "target": ".local/share/icons/Chicago95_Standard_Cursors_Black"
+    },
+    {
+      "source": "config/cava/quickshell.conf",
+      "target": ".config/cava/quickshell.conf"
+    },
+    {
+      "source": "config/nwg-drawer/drawer.css",
+      "target": ".config/nwg-drawer/drawer.css"
+    }
+  ],
+  "exclude_names": [
+    "__pycache__",
+    "bookmarks",
+    "local.lua",
+    ".DS_Store"
+  ],
+  "exclude_suffixes": [
+    ".pyc",
+    ".log",
+    ".lock"
+  ]
+}
