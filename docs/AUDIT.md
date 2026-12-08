@@ -150,9 +150,57 @@ Temporary read-only diagnostic captures and audit-generation helpers were writte
 
 ### Current status and remaining limits
 
-- Before the selected deployment, nine managed files differed by the requested reviewed changes; afterward `pluto status` reports all 16,814 inventoried files/links matching and no unmanaged live files within the configured ownership roots.
+- Before the selected deployment, nine managed files differed by the requested reviewed changes; after Phase II, `pluto status` reports all 16,824 inventoried files/links matching and no unmanaged live files within the configured ownership roots.
 - `hyprsunset` remains missing, so Night Light remains unavailable. No dependencies were installed. Qt/Quickshell version mismatch and lock-screen policy still need a separately reviewed solution.
 - Dormant AppLauncher/SolarOverview, tray and PowerMenu registration were preserved; no uncertain gesture/action was reactivated. The reboot option remains dormant.
 - Historical shortcut removals remain unprovable from the single-commit Git history. `docs/inventory/baseline.json` remains the sanitized audit baseline and is not silently rewritten.
 - The deployment transaction `20261206-215827-67894f76` completed. `hyprctl reload` returned `ok`; Quickshell was restarted and reported `Configuration Loaded`. The restart required recovery after the first launch attempt exited; Quickshell is now running. Its warning about Qt 6.12.0 build vs 6.12.1 runtime remains.
 - Post-reload `hyprctl` reported no configuration errors and 87 active binding records; all four Alt+Shift arrow actions are registered as repeating function bindings. The Quickshell log contained one `openedChanged` signal warning and no QML load error.
+
+## Next-phase architecture audit — 2026-12-08
+
+This follow-up is read-only with respect to live configuration and both repositories' configuration contents. Only Pluto documentation was changed. The separate `~/src/dotfiles` repository was already dirty and was left untouched. No push/pull, deployment, reload, dependency installation or commit was performed.
+
+### Findings
+
+| Severity | Finding | State |
+|---|---|---|
+| **High** | The separate dotfiles `push_files.sh` / `pull_files.sh` scripts overlay files with no dry-run, snapshot, conflict check or rollback. The pull path writes into an already-dirty Git checkout; the push path overwrites live config. | Current working versions pass `bash -n`; not executed. Treat as unsafe for unattended use |
+| **Medium** | No universal Pluto theme source or cross-application theme generators exist. `Theme.qml` is shared only inside Quickshell; Hyprland, GTK, Rofi, the wallpaper, Chicago95 and SDDM hold separate values. | Inventory documented; no theme files changed |
+| **Medium** | Pluto's own deployment manager does not integrate with the adjacent dotfiles repository. | Optional integration path documented; no copy or submodule added |
+| **Medium** | Rofi currently provides Apps/Run only. Config and Web modes do not exist. | Future work |
+| **Proposal** | Phylogenetic visualization and Tron-inspired navigable computational world have no implementation found. | Roadmap only |
+| **Partial** | `SolarOverview.qml` exists but is dormant and incomplete as an experience. | Preserved; not activated |
+
+The named scripts are in `~/src/dotfiles`, not in the Pluto repository. They support `all`, `nvim`, `yazi`, `starship`, `bash`, `zsh` and `tmux`; push also installs Yazi helper scripts into `~/.local/bin`, while pull does not import edits from that helper directory. Missing source paths are warned and skipped. Earlier copies remain if a later copy fails. The scripts do not remove stale files, so they are overlays rather than exact mirrors.
+
+### Current / partial / proposed boundary
+
+- **Implemented:** active Pluto spaceship desktop, planetary workspaces, procedural starfield and shell, existing Alt-based input, file-level `pluto` management, independent copy deployment.
+- **Partial:** Quickshell-local palette; Rofi app/run launcher; Yazi executable integration; SolarOverview/AppLauncher QML; separate dotfiles copy scripts without safe transactional behavior. The Quickshell cockpit is active but is not part of Rofi.
+- **Proposed:** universal semantic theme tokens and application generators; optional explicit dotfiles adapter; Rofi Apps/Config/Web command centre; a mode lifecycle for Pluto, phylogenetic and Tron-inspired environments.
+
+The current deployment remains synchronized by the file-level manager: 16,824 owned paths match after Phase II. The previous direct runtime shortcut comparison was on 2026-12-06 (87 bindings); no runtime binding command was queried on 2026-12-08. `docs/HOTKEYS.md` therefore identifies the last runtime-comparison date rather than claiming a new live check.
+
+### Safest next task
+
+Draft a read-only semantic theme-token inventory and schema from the existing files, preserving every current value. Generate only a comparison report. Do not wire generators into active configs or touch the other repository. The detailed sequence and exit criteria are in [ROADMAP](ROADMAP.md).
+
+## Phase II implementation update — 2026-12-08
+
+The audit recommendations above describe the pre-Phase-II state. This implementation adds a theme source and renderers, optional dotfiles adapters, a direct-search Rofi command centre and tmux enhancements. The Pluto and dotfiles repositories remain separate. Existing uncommitted changes in both were preserved; no files were imported from live configuration and no dependencies were installed. Pluto's 19-file reviewed plan was deployed as transaction `20261208-220125-eb40da6f`, followed by a successful Hyprland reload. Rofi is open for visual inspection. Dotfiles application files have not been pushed to live.
+
+### Findings and severity
+
+| Severity | Finding | Status |
+|---|---|---|
+| **High** | Runtime consumers now depend on generated Pluto theme outputs; deploying only `hyprland.lua` without `pluto-theme.lua` can make configuration load fail. | Deployed in one reviewed plan; manager status reports all 16,824 managed files/links matching. |
+| **Medium** | Rofi's pinned Config/Web order depends on desktop-runner ordering in the installed Rofi build. | Numeric names and `-no-sort` are configured; interactive Down behavior remains unverified. |
+| **Low** | Rofi generic selection rules were overridden by built-in state-specific colors. | Generated theme now explicitly maps normal/selected/active/urgent colors to Pluto tokens; launcher appearance still needs session review. |
+| **Medium** | Pluto and dotfiles deployment are still separate multi-file processes, not one atomic transaction. | Each is independent; Pluto has journaled rollback; dotfiles snapshots require manual restore. |
+| **Medium** | GTK/Mako/SDDM/Libadwaita and several custom visual components are not all driven by the universal theme. | Core adapters are implemented; GTK gets selection/checked-state tokens; SDDM and Libadwaita remain separate. |
+| **Low** | No dedicated Alacritty configuration existed before Phase II. | Dotfiles now has an optional entry point importing generated colors; live deployment not performed. |
+
+### Validation performed
+
+Theme TOML was validated; adapters were regenerated and compared. Shell, Lua and Python parsers passed for changed scripts. Dotfiles push/pull use preview by default, refuse differing or dirty paths, snapshot reviewed overwrites and exclude generated Yazi theme output from pull. Pluto deployment was applied as documented above, Hyprland reloaded successfully and Rofi was opened for visual inspection. Dotfiles remain source-only. See [Troubleshooting](TROUBLESHOOTING.md) and [Roadmap](ROADMAP.md) for limitations and next steps.

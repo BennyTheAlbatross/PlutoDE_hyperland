@@ -25,6 +25,8 @@ systemctl status ly@tty2.service --no-pager
 
 ## Before deployment
 
+For theme work, run `python3 scripts/pluto_theme.py validate` then `render --check`. If check reports a stale adapter, regenerate from TOML, inspect the exact generated-file diff and create a reviewed file-level Pluto plan. Never import generated adapter files from live; `pluto import` refuses the manifest-declared generated paths. Optional dotfiles checks are `python3 ~/src/dotfiles/scripts/apply_theme.py` (preview) and `--check` after a reviewed apply. `--check` does not write.
+
 1. **Preserve and compare.** Read Git status, diff and the current file map. Compare both content and symlink identity against the previous deployed baseline. Check live-only files and the affected permissions. Never use `rsync --delete` or the whole-directory installer to clear drift.
 2. **Parse source without launching it.** Run `bash -n` on changed shell scripts, `luac -p` on Lua files, and `ast.parse` on Python source rather than executing imports or creating bytecode in live directories. Do not source shell scripts to check them.
 3. **Use the installed Hyprland validator.** The audited binary provides explicit verification mode:
@@ -64,6 +66,8 @@ For new functionality, preserve a list of existing feature IDs, entry points and
 | No idle suspend or screen lock | Hypridle isn't started; no selected Wayland locker or lock action |
 | Spectrum never moves | Surface is mapped but no Cava worker was observed; inspect Cava input/config/startup errors without restarting the shell |
 | Wallpaper change seems ignored | Quickshell Bottom background covers Hyprpaper; edit the correct renderer |
+| Rofi Config/Web rows are not first | Check both desktop entries are deployed and run Rofi with `-no-sort`; empty query shows the numbered pinned actions |
+| A theme change appears only in some apps | Verify generated outputs with `render --check`, deploy the JSON to `~/.config/plutode/theme.json`, then apply `~/src/dotfiles/scripts/apply_theme.py`; apps may need reopening or a tmux config reload |
 | Panel not visible over fullscreen | Check Top vs Overlay and `allow_new_top_layers_over_existing_fullscreen` |
 | Help text differs from a shortcut | Help.qml and [HOTKEYS.md](HOTKEYS.md) are manual references; update both with binding changes |
 | Applet icons missing | Current bar has no SystemTray renderer despite applets running |

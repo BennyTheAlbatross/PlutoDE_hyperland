@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Visual guide](VISUAL_LAYERS.md) · [Deployment](DEPLOYMENT.md)
 
-Baseline: 2026-12-06. Repository root is `/home/boon/plutoDE-hyprland`; `$HOME` is `/home/boon`. The live files are independent copies. A repository path in this guide is the source candidate for future Git-canonical development, not proof it currently controls the desktop. Read [the drift findings](AUDIT.md#exact-repositorylive-drift) before editing.
+Baseline observations are dated 2026-12-06; this mapping was reconciled afterward. Repository root is `/home/boon/plutoDE-hyprland`; `$HOME` is `/home/boon`. Live files remain independent copies, with the repository as the canonical authored source for manifest-owned paths. At the 2026-12-08 review, `./pluto status` showed no managed drift. Check again before editing or deployment.
 
 ## Deployment roots
 
@@ -24,9 +24,11 @@ Baseline: 2026-12-06. Repository root is `/home/boon/plutoDE-hyprland`; `$HOME` 
 | `config/nwg-drawer/drawer.css` | `$HOME/.config/nwg-drawer/drawer.css` | Imported live drawer styling; independent copy |
 | No source file; produced by SDDM installer | `/etc/sddm.conf.d/90-plutode-theme.conf` | Installer-generated theme selector; conflicts with external `kde_settings.conf` |
 
+The relationship counts in this table describe the **initial** audit, before reconciliation. The later manager manifest covers the eleven listed installer roots plus the two Cava/drawer paths; see the status above for current drift.
+
 All eleven normal deployment roots are regular directories/files, not repository symlinks. There are 11,808 symlinks inside theme/icon/cursor assets; relative alias targets match on both sides and no broken target was found. Example: `assets/themes/Chicago95/gtk-3.22` → `gtk-3.0`. The [complete TSV](inventory/managed-files.tsv) records **every** mapped file/link and target, so asset aliases are not collapsed into a vague “same directory” claim.
 
-The initial audit inventory above predates reconciliation. Current `pluto status` verifies **16,814 managed files/links with no drift** after the selected deployment. The manager manifest also covers the two imported Cava and nwg-drawer files listed above. The TSV remains a dated audit baseline rather than a continually regenerated inventory.
+The initial audit inventory above predates reconciliation. Current `pluto status` verifies **16,824 managed files/links with no drift** after the selected deployment. The manager manifest also covers the two imported Cava and nwg-drawer files listed above. The TSV remains a dated audit baseline rather than a continually regenerated inventory.
 
 The TSV has repository path, live path, state, and two signatures. A regular file signature is SHA-256; a symlink signature is `symlink:<literal target>` and must not be interpreted as a file hash. Empty signature means that side is absent. Live-only rows use a **prospective** repository path, not an existing file. Directory metadata is not captured; use a real snapshot for recovery. The TSV covers the eleven normal installer roots only, not SDDM or all home files.
 
@@ -38,10 +40,10 @@ In the tables below, H means `config/hypr` → `~/.config/hypr`; Q means `config
 
 | Repository path / corresponding live path | Reader, purpose and active use | Dependencies | Authorship / apply requirement |
 |---|---|---|---|
-| H/`hyprland.lua` | Hyprland; monitor, input, 87 live/84 repo bindings, rules, startup and wallpaper callbacks; active | Hyprland Lua API, listed commands/assets | Manual, drift; config reload after reviewed deployment; start callback only at session start |
+| H/`hyprland.lua` | Hyprland; monitor, input, 87 runtime identities at the initial audit, rules, startup and wallpaper callbacks; active | Hyprland Lua API, listed commands/assets | Manual; currently equal to live by managed-file hash; config reload after reviewed deployment; start callback only at session start |
 | H/`hyprpaper.conf` | Hyprpaper; initial Mercury static wallpaper; active | Rendered PNGs, Hyprpaper IPC | Manual, same; apply via supported wallpaper IPC or deliberate process restart |
 | H/`starfield.lua` | Background Lua reader; procedural settings and planet sizes; active | read-starfield-config.lua, Lua | Manual, same; read at shell component startup |
-| H/`scripts/appearance.sh` | Hyprland start/installer; theme, cursor and MIME defaults; active startup path | gsettings, xdg-mime, hyprctl, theme assets, desktop IDs | Manual, drift; next explicit invocation changes live state; GTK apps may need restart |
+| H/`scripts/appearance.sh` | Hyprland start/installer; theme, cursor and MIME defaults; active startup path | gsettings, xdg-mime, hyprctl, theme assets, desktop IDs | Manual; currently equal to live; next explicit invocation changes user settings; GTK apps may need restart |
 | H/`scripts/cockpit-status.py` | CommandCenter; system/audio/network JSON telemetry; active caller | Python stdlib, nmcli, bluetoothctl, pactl, wpctl, tailscale, brightnessctl, procps, /proc | Manual, same; next poll; invoked through python3 so no executable bit required |
 | H/`scripts/codex-prompt.sh` | CodexMenu; run an explicit prompt in terminal; action not exercised | codex, Bash, alacritty caller | Manual, same; next invocation |
 | H/`scripts/codex-usage.py` | CodexMenu; periodic local usage/account summary; active caller | Python stdlib, codex subprocess, private local session data | Manual, drift; next 15-minute poll or UI refresh; private inputs excluded |
@@ -114,6 +116,24 @@ All Q entries are authored QML/type-registration text. Normal apply is shell fil
 | `config/sddm/themes/plutode-starfield/theme.conf` | `/usr/share/sddm/themes/plutode-starfield/theme.conf` | Greeter animation tuning | Manual same; separate from user's starfield.lua; next greeter |
 | `config/sddm/themes/plutode-starfield/metadata.desktop` | `/usr/share/sddm/themes/plutode-starfield/metadata.desktop` | Theme metadata, inactive | Manual same; SDDM theme discovery |
 
+## Colour and appearance ownership
+
+`themes/pluto.toml` is the Pluto theme source. The generated Quickshell, Hyprland, Rofi, GTK and Mako adapters are listed below. The dotfiles repository consumes the generated JSON only as an optional input. See [visual/theme architecture](VISUAL_LAYERS.md#theme-ownership).
+
+| Source | Appearance settings it owns | Consumer |
+|---|---|---|
+| `themes/pluto.toml` → `config/quickshell/Theme.qml` | Grey/teal/state, visualizer, spaceship and font tokens | Quickshell surfaces that reference Theme |
+| `themes/pluto.toml` → `config/hypr/pluto-theme.lua` | Borders and active/inactive/fullscreen opacity | Hyprland and starfield reader; layouts and effects stay in `hyprland.lua` |
+| `themes/pluto.toml` → `config/rofi/theme.rasi` | Rofi colors preserving its darker gray/teal surface | `plutode.rasi` imports it; Apps/Config/Web command centre |
+| `themes/pluto.toml` → `config/gtk/gtk-{3,4}.0/plutode-theme.css` | Selection/checked-state colors | GTK CSS imported after `colors.css`; Chicago95 remains selected |
+| `themes/pluto.toml` → `config/mako/config` | Notification font/background/text/accent | Mako notification styling |
+| `themes/pluto.toml` → `config/plutode/theme.json` | Versioned app-theme handoff and 16-color ANSI palette | Optional dotfiles adapter; manager blocks importing generated content |
+| `config/gtk/gtk-3.0/settings.ini`, `gtk-4.0/settings.ini` | GTK theme/icon/cursor names, font, dark preference and fixed DPI | GTK settings; `appearance.sh` separately writes GNOME interface settings |
+| `config/gtk/gtk-{3,4}.0/gtk.css`, `colors.css` | Local CSS selectors and a Breeze-named color set | User GTK CSS; additional Chicago95 theme CSS supplies toolkit styling |
+| `assets/themes/Chicago95/` | Vendored GTK and other toolkit theme definitions/assets | Applications selecting Chicago95; not generated from Pluto's QML palette |
+| `config/hypr/scripts/appearance.sh` | Selects Chicago95 theme/icons/cursor and `prefer-dark`; sets MIME defaults | GSettings/dconf and desktop launch behavior |
+| `config/sddm/themes/plutode-starfield/theme.conf`, `Main.qml` | Greeter-specific stars, clouds and UI literals | Optional SDDM theme; current login uses Ly |
+
 ## External active inputs and state
 
 These have **no deployment ownership in this repository**. “Used” can mean used by an on-demand application; it does not mean every application was running during inspection.
@@ -143,6 +163,23 @@ These have **no deployment ownership in this repository**. “Used” can mean u
 
 ## Repository tools and non-runtime files
 
+### Phase II theme and menu additions
+
+| Repository path | Live/deployment path | Reader and role | Source/generated | Reload/limitations |
+|---|---|---|---|---|
+| `themes/pluto.toml` | Repository only | Authoritative Pluto palette, typography, opacity, terminal ANSI and visual tokens | Hand-maintained source; semantic aliases supported | Run `python3 scripts/pluto_theme.py render`; does not deploy |
+| `scripts/pluto_theme.py` | Repository tool | Validates TOML and renders appearance adapters | Hand-maintained generator | Python 3.11+ standard library (`tomllib`); `render --check` detects stale outputs |
+| `config/quickshell/Theme.qml` | `~/.config/quickshell/Theme.qml` | Quickshell widget palette | Generated | Shell hot reload behavior; no restart was triggered |
+| `config/hypr/pluto-theme.lua` | `~/.config/hypr/pluto-theme.lua` | Generated palette/opacity table imported by Hyprland and starfield config reader | Generated | Hyprland config reload; starfield rereads when its consumer runs |
+| `config/rofi/theme.rasi` | `~/.config/rofi/theme.rasi` | Colors imported by `plutode.rasi` | Generated | Next Rofi launch |
+| `config/gtk/gtk-{3,4}.0/plutode-theme.css` | Corresponding `~/.config/gtk-*` paths | Shared semantic GTK tokens imported after Chicago95 `colors.css` | Generated | Reopen GTK apps; Libadwaita may differ |
+| `config/mako/config` | `~/.config/mako/config` | Notification font, background, text and accent border | Generated appearance-only file | Mako reload/restart needed after deployment; not performed |
+| `config/plutode/theme.json` | `~/.config/plutode/theme.json` | Optional cross-repository JSON theme contract | Generated; import is refused | Dotfiles adapters read on application; this file is the only Pluto-owned handoff |
+| `config/rofi/scripts/command-centre.sh` and `applications/*.desktop` | `~/.config/rofi/...` | Config/Web menu actions and pinned Rofi rows | Hand-maintained | Next launcher invocation; selected files open repository paths |
+| `~/src/dotfiles/themes/default.toml` | Dotfiles repository | Standalone dotfiles theme fallback | Hand-maintained | Independent from Pluto; consumed when export is absent |
+| `~/src/dotfiles/scripts/apply_theme.py` | Dotfiles repository tool | Generates Alacritty, tmux and Yazi theme files; Neovim Lua adapter reads Pluto JSON | Hand-maintained generator | Not part of Pluto manifest; see deployment instructions |
+| `~/src/dotfiles/alacritty/alacritty.toml`, `.tmux.conf`, `nvim/lua/plugins/pluto-theme.lua` | Dotfiles push targets/Neovim tree | Terminal theme import, tmux behavior and optional Neovim palette | Hand-maintained | Dotfiles repository owns these app configs |
+
 | File/tree | Purpose and effects |
 |---|---|
 | `install.sh` | Authored whole-directory installer; generates images, backs up/replaces targets, applies appearance; **not safe as a merge/update tool** |
@@ -158,4 +195,4 @@ These have **no deployment ownership in this repository**. “Used” can mean u
 
 ## File ownership and future edits
 
-All authored config/scripts should eventually be reconciled into Git, with private/machine values isolated. Do not directly edit rendered planet PNGs or bytecode as source. Vendor compiled cursor assets should be regenerated only through their reviewed source/build process. Files with uncertain generation provenance (static starfield, imported colour tables) must be treated conservatively until identified. Repeated settings such as theme names/colours and fixed paths are manual duplication today; no implicit global theme or local override precedence exists.
+Do not directly edit rendered planet PNGs, generated theme adapters or bytecode as source. Theme edits begin in `themes/pluto.toml`; the independent dotfiles fallback begins in its own `themes/default.toml`. Vendor compiled cursor assets should be regenerated only through their reviewed source/build process. Pluto and dotfiles own separate application config paths; JSON is the only shared theme contract.

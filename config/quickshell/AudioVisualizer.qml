@@ -67,15 +67,15 @@ PanelWindow {
                 gradient: Gradient {
                     GradientStop {
                         position: 0.0
-                        color: "#c084fc"
+                        color: Theme.visualizerHigh
                     }
                     GradientStop {
                         position: 0.5
-                        color: "#2563eb"
+                        color: Theme.visualizerMid
                     }
                     GradientStop {
                         position: 1.0
-                        color: "#172554"
+                        color: Theme.visualizerLow
                     }
                 }
 

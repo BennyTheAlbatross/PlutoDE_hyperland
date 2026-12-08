@@ -228,6 +228,8 @@ class Manager:
                     raise Refusal(f"Managed source removed: {row['source']}; deletion is never implicit")
                 if row['state'] == 'same':
                     continue
+                if action == 'import' and row['source'] in self.manifest.get('generated_sources', []):
+                    raise Refusal(f"Generated adapter is not importable: {row['source']}; edit its declared source instead")
                 if action == 'deploy':
                     if row['state'] in ('live-changed', 'conflict', 'unbased-difference') and not reconcile:
                         raise Refusal(f"{row['state']}: {row['source']}; import or review with --reconcile")

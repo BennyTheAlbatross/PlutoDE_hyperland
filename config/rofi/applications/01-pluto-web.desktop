@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=01 Pluto Web Search
+Comment=Search the web
+Exec=/bin/sh -c "\\$HOME/.config/rofi/scripts/command-centre.sh web"
+Icon=web-browser
+Terminal=false
+Categories=Network;
+NoDisplay=false

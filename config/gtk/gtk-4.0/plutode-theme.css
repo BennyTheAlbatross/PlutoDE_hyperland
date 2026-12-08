@@ -1,0 +1,9 @@
+/* Generated from themes/pluto.toml. */
+@define-color plutode_bg #343a3c;
+@define-color plutode_fg #f2f2f2;
+@define-color plutode_accent #008080;
+@define-color plutode_selection #008080;
+* { font-family: "JetBrains Mono"; font-size: 11pt; }
+*:selected { background-color: @plutode_selection; color: @plutode_fg; }
+entry selection { background-color: @plutode_selection; color: @plutode_fg; }
+button:checked { background-color: @plutode_accent; color: @plutode_fg; }

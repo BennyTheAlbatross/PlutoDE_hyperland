@@ -15,12 +15,12 @@ Baseline: 2026-12-06, one running Hyprland 0.57.2 session and one Quickshell 0.3
 | `Background.qml` / `Starfield.qml` | Animated desktop and per-monitor planet overlay | Lua-to-JSON configuration subprocess, PNG assets, Hyprland workspace model |
 | `Bar.qml`, `Dock.qml` | Top bar with focused-app controls in the center cluster, plus cockpit-dependent empty-workspace dock | `UiState`, Hyprland focused toplevel, shell widgets, application executables |
 | Cockpit and menus | Network/audio/brightness/media/system UI; calendar, help, Tailscale and Codex panels | Shell IPC, subprocesses and Qt signals; see below |
-| Rofi | Alt+Space and Start invoke `toggle-launcher.sh` | Live `drun,run` launcher; repository script instead selects `window` |
-| Mako | Observed active user service; notification bus activation is configured | `org.freedesktop.Notifications`, installed defaults; no user config found |
+| Rofi | Alt+Space and Start invoke `toggle-launcher.sh` | `drun` remains immediate application search; the existing Run mode remains available. Two pinned desktop actions open Config and Web; the command-centre script opens repository sources or URL-encodes a configured search query |
+| Mako | Observed active user service; notification bus activation is configured | `org.freedesktop.Notifications`; generated appearance-only `config/mako/config` supplies shared font/colors |
 | CopyQ | Startup callback launches clipboard server | `copyq toggle`; live private settings/history outside repository |
 | Flameshot | Startup callback; Print invokes region capture | Wayland desktop portal and live settings |
 | PipeWire / WirePlumber / PipeWire Pulse | Observed user services; audio graph and PulseAudio compatibility | `wpctl`, `pactl`, MPRIS through `playerctl` |
-| Cava / AudioVisualizer | Live QML starts Cava and consumes semicolon-separated ASCII levels | `~/.config/cava/quickshell.conf`; surface observed but no Cava worker observed |
+| Cava / AudioVisualizer | QML starts Cava and consumes semicolon-separated ASCII levels | `config/quickshell/AudioVisualizer.qml`, `config/cava/quickshell.conf`; surface is active, worker health remains unverified |
 | NetworkManager / nm-applet | System service and compositor-started applet observed | `nmcli`, connection editor, cockpit telemetry |
 | BlueZ / Blueman | System service, compositor-started applet, OBEX user service observed | `bluetoothctl`, `blueman-manager` |
 | Tailscale | Observed system `tailscaled`; UI queries peers and requests actions | `tailscale`, `wl-copy`, `notify-send`; authorization is machine-specific |
@@ -49,6 +49,9 @@ flowchart TD
   qs --> background[Background / Starfield / planet PNGs]
   qs --> shell[Bar / Dock / cockpit / menus]
   qs --> viz[AudioVisualizer / Cava subprocess]
+  hypr --> rofi[Rofi Apps / Config / Web]
+  rofi --> configs[Pluto and optional dotfiles sources]
+  rofi --> browser[Default browser via xdg-open]
   shell --> scripts[Hypr scripts and command-line clients]
   scripts --> system
   scripts --> audio[PipeWire / WirePlumber]
@@ -68,13 +71,14 @@ The arrows show ownership or communication, not strict completion ordering. Hypr
 2. Ly's `/etc/ly/config.ini` selects `/etc/ly/startup.sh` (comments only) and `/etc/ly/setup.sh`. The latter runs login environment setup. For the user's Bash shell, it sources `/etc/profile` and `~/.bash_profile`.
 3. `/etc/profile` adds executable paths and sources `/etc/profile.d/*.sh`. `~/.bash_profile` sources `~/.bashrc`; that file immediately returns for noninteractive shells. Its interactive-only Starship, Yazi wrapper and NVM initialization do not constitute desktop autostart.
 4. Ly executes the selected `/usr/share/wayland-sessions/hyprland.desktop` command, `/usr/bin/start-hyprland`. The observed child is `Hyprland --watchdog-fd 5`, with no alternate config argument. XDG_CONFIG_HOME is unset. The default live configuration is `~/.config/hypr/hyprland.lua`; its binding identities match runtime exactly.
-5. The Lua file configures automatic monitor selection/scaling, environment, decoration/layout/input, horizontal three-finger workspace gestures, normal and resize-submap bindings, workspace names, window rules and two callbacks. It does not source/dofile/require another compositor configuration. `starfield.lua` is consumed separately by Quickshell, not sourced by Hyprland.
+5. The Lua file configures automatic monitor selection/scaling, environment, decoration/layout/input, horizontal three-finger workspace gestures, normal and resize-submap bindings, workspace names, window rules and callbacks. It loads only the generated appearance table `pluto-theme.lua` via `dofile`; `starfield.lua` is consumed separately by Quickshell through its JSON reader, not sourced by Hyprland.
 6. On `hyprland.start`, commands are submitted in this order: D-Bus activation environment import (`WAYLAND_DISPLAY`, `XDG_CURRENT_DESKTOP`); `systemctl --user start hyprpolkitagent`; `nm-applet --indicator`; `blueman-applet`; `copyq --start-server`; `appearance.sh`; `flameshot`; `hyprpaper`; `qs`. Completion order is not guaranteed. A config reload is not a new session-start event.
-7. `appearance.sh` sets Chicago95 theme/icons/cursor and prefer-dark, MIME defaults, then the compositor cursor. Live defaults choose Nautilus and `com.brave.Browser.desktop`; the latter desktop ID is missing in the checked application directories.
+7. `appearance.sh` sets Chicago95 theme/icons/cursor and prefer-dark, MIME defaults, then the compositor cursor. Current defaults choose Nautilus and `brave-browser.desktop`.
 8. Hyprpaper reads `hyprpaper.conf`, initially Mercury. Every configured `workspace.active` event for 1–9 sends a static wallpaper command with an empty monitor selector. Workspace 10 sends none. This is independent of Quickshell's per-monitor planet rendering.
-9. `qs` discovers `~/.config/quickshell/shell.qml`, sets QApplication/Basic controls pragmas, and instantiates Background, Dock, Bar, TailscaleMenu, VolumeMenu, CommandCenter, CodexMenu, CalendarMenu, PowerMenu, Help, then the live-only AudioVisualizer. `qmldir` registers types/singletons; registration alone does not instantiate AppLauncher or SolarOverview.
+9. `qs` discovers `~/.config/quickshell/shell.qml`, sets QApplication/Basic controls pragmas, and instantiates Background, Dock, Bar, TailscaleMenu, VolumeMenu, CommandCenter, CodexMenu, CalendarMenu, PowerMenu, Help and AudioVisualizer. `qmldir` registers types/singletons; registration alone does not instantiate AppLauncher or SolarOverview.
 10. Background starts the Lua reader once; each screen gets its star canvas and planet crossfade. Bar polls media every two seconds (the returned bar media text is currently not displayed). Cockpit fetches telemetry once, then every two seconds while open, and media every second while open. Volume polls every 500 ms while open; Tailscale every three seconds while open. Codex usage starts on load and every 15 minutes. AudioVisualizer requests a persistent Cava process.
 11. Mako's installed D-Bus service activates `mako.service` when notification ownership is requested; the exact first client was not established. PipeWire services and portals are activated through the installed user/session infrastructure. There are no custom units in `~/.config/systemd/user` and none in this repository. Generated XDG autostart units exist, but generated does not mean started. Observed nm/Blueman parents are Hyprland.
+12. Rofi is not a startup process. Alt+Space/Start starts its `drun` Apps mode; XDG application entries expose Config/Web. Config uses curated source paths and Alacritty/Neovim/Yazi; Web reads the configured URL template and hands it to `xdg-open`.
 
 `~/.config/autostart/xfce-autostart-wm.desktop` is restricted to XFCE. Legacy i3, KDE shortcut files, Picom and Plank configurations are not evidence of active Hyprland components. No dex autostart runner, Waybar, swaybg/swww, Dunst, xbindkeys or sxhkd was observed.
 
@@ -97,7 +101,7 @@ The installed versions establish this baseline, not a fully locked build: Hyprla
 | Scripts | Bash/coreutils/procps, jq, awk, Python 3, Lua | Present; Python stdlib only for inspected helpers |
 | Sound/media | wpctl, pactl, PipeWire, WirePlumber, playerctl, pavucontrol | Present; pavucontrol optional in manifest but exposed in UI |
 | Network/Bluetooth | nmcli, nm-applet, nm-connection-editor, bluetoothctl, blueman-applet/manager | Present; services active |
-| Clipboard/notifications | copyq, wl-copy, notify-send, mako | Present; Mako not declared in project manifest |
+| Clipboard/notifications | copyq, wl-copy, notify-send, mako | Present; Mako appearance config is generated by the theme adapter |
 | Capture/portals | flameshot, portal broker, Hyprland/GTK portal backends | Present and running; capture not triggered |
 | Wallpaper generation | magick, original JPGs, static starfield PNG | Present; generator not executed |
 | Visualizer | cava and live-only `quickshell.conf` | Installed; no worker observed, root cause unresolved |
@@ -110,3 +114,22 @@ The installed versions establish this baseline, not a fully locked build: Hyprla
 ## Dormant or duplicated components
 
 Keep these until their intended role is decided: Hyprpaper beneath the animated background; AppLauncher/SolarOverview and their missing UiState/event integration; PowerMenu's unreachable panel; unused browser/drawer/Bluetooth toggle helpers; bar media polling without display; system-tray applets without a shell tray renderer; SDDM beside the active Ly manager; GTK XFCE/Breeze remnants; legacy i3/Touchegg/KDE configurations. Details and severity are in [AUDIT](AUDIT.md).
+
+## Desktop experience status
+
+| Experience | Status | Evidence |
+|---|---|---|
+| Original Pluto spaceship desktop | **Implemented and active** | Hyprland workspaces named for planets, per-screen starfield/planet surfaces, Quickshell bar/cockpit, Hyprpaper fallback, and current Alt-based bindings |
+| Phylogenetic visualization environment | **Proposed; no implementation found** | No phylogenetic dataset, renderer, controls or experience selector found in this repository |
+| Tron-inspired navigable computational world | **Proposed; no implementation found** | No 3D world/renderer, scene navigation or input model found |
+| Planetary overview | **Partial, dormant component** | `SolarOverview.qml` exists and is registered, but is not instantiated and has no complete state/event integration; it is not the phylogenetic or Tron experience |
+
+`shell.qml` currently instantiates one fixed set of components. `UiState.qml` coordinates menus, not a desktop-experience registry. Treat multi-experience selection and lifecycle as future architecture work; do not make a new component active by type registration alone.
+
+## Optional terminal dotfiles
+
+The separate `~/src/dotfiles` repository owns Neovim, Yazi, Starship, shell, tmux and Alacritty configuration plus Yazi helpers. Pluto exports a JSON theme adapter to `~/.config/plutode/theme.json`; the dotfiles theme generator consumes it when present and falls back to `themes/default.toml` when Pluto is absent. Neovim reads the export optionally; the generator produces Yazi, tmux and Alacritty theme files. Neither repository owns the other's application configuration. Details and limits are in [deployment](DEPLOYMENT.md#separate-dotfiles-repository).
+
+## Appearance pipeline
+
+`themes/pluto.toml` is the Pluto theme source. `scripts/pluto_theme.py` validates it and renders QML, Lua, Rasi, GTK CSS and JSON adapters. The Hyprland Lua config imports generated borders and opacity; the starfield reader applies generated star/cloud colors while motion settings remain in `starfield.lua`. The dotfiles adapter consumes only the JSON contract and has its own fallback. Theme generation is a file operation; deployment and application reloads remain separate, reviewed actions.

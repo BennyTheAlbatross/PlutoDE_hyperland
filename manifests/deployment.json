@@ -14,6 +14,14 @@
       "target": ".config/rofi"
     },
     {
+      "source": "config/plutode",
+      "target": ".config/plutode"
+    },
+    {
+      "source": "config/mako",
+      "target": ".config/mako"
+    },
+    {
       "source": "config/gtk/gtk-3.0",
       "target": ".config/gtk-3.0"
     },
@@ -64,5 +72,14 @@
     ".pyc",
     ".log",
     ".lock"
+  ],
+  "generated_sources": [
+    "config/quickshell/Theme.qml",
+    "config/rofi/theme.rasi",
+    "config/hypr/pluto-theme.lua",
+    "config/gtk/gtk-3.0/plutode-theme.css",
+    "config/gtk/gtk-4.0/plutode-theme.css",
+    "config/mako/config",
+    "config/plutode/theme.json"
   ]
 }

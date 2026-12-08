@@ -240,3 +240,4 @@ treeview {
 #docklike-plugin .open_group .window_count { color: rgba(255, 255, 255, 0.95); }
 #docklike-plugin .active_group .window_count { color : rgba(255, 255, 255, 0.95); }
 @import 'colors.css';
+@import 'plutode-theme.css';

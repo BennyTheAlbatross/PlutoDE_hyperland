@@ -67,7 +67,7 @@ Scope {
                         [l,t,r,t],[r,t,r,b],[r,b,l,b],[l,b,l,t]]
                     ctx.lineCap = "square"
                     ctx.lineJoin = "miter"
-                    for (const style of [{c:"#202429",w:32},{c:"#555d65",w:28}]) {
+                    for (const style of [{c:Theme.spaceMetalDark,w:32},{c:Theme.spaceMetalMid,w:28}]) {
                         ctx.strokeStyle = style.c; ctx.lineWidth = style.w
                         ctx.beginPath()
                         for (const line of lines) {
@@ -77,20 +77,20 @@ Scope {
                     }
                     // Narrow brushed-metal highlights follow the same geometry.
                     const metal = ctx.createLinearGradient(0,0,width,height)
-                    metal.addColorStop(0,"#78838d")
-                    metal.addColorStop(0.35,"#505860")
-                    metal.addColorStop(0.5,"#69737d")
-                    metal.addColorStop(0.7,"#41484f")
-                    metal.addColorStop(1,"#65707a")
+                    metal.addColorStop(0,Theme.spaceMetalLight)
+                    metal.addColorStop(0.35,Theme.spaceMetalMidlight)
+                    metal.addColorStop(0.5,Theme.spaceMetalSheen)
+                    metal.addColorStop(0.7,Theme.spaceMetalEdge)
+                    metal.addColorStop(1,Theme.spaceMetalBase)
                     ctx.strokeStyle = metal; ctx.lineWidth = 24
                     ctx.beginPath()
                     for (const line of lines) {
                         ctx.moveTo(line[0],line[1]); ctx.lineTo(line[2],line[3])
                     }
                     ctx.stroke()
-                    ctx.strokeStyle = "#87929d"; ctx.lineWidth = 1
+                    ctx.strokeStyle = Theme.spaceStroke; ctx.lineWidth = 1
                     ctx.strokeRect(l-11,t-11,cockpit.side+22,cockpit.side+22)
-                    ctx.strokeStyle = "#30363c"
+                    ctx.strokeStyle = Theme.spaceMetalEdge
                     ctx.strokeRect(l+11,t+11,cockpit.side-22,cockpit.side-22)
                 }
             }
@@ -123,7 +123,7 @@ Scope {
                 y: cockpit.topEdge + 30
                 text: Qt.formatDateTime(cockpitClock.date, "ddd dd MMM yyyy  HH:mm:ss").toUpperCase()
                 font.family: Theme.font; font.pixelSize: 15; font.bold: true
-                color: "#65ffff"; style: Text.Outline; styleColor: "#306aabab"
+                color: Theme.spaceGlow; style: Text.Outline; styleColor: Theme.spaceGlowShadow
             }
 
             CockpitPanel {
@@ -227,10 +227,10 @@ Scope {
                         required property string modelData
                         text: modelData
                         font.family: Theme.font; font.pixelSize: 15; font.bold: true
-                        color: "#65ffff"; style: Text.Outline; styleColor: "#306aabab"
+                        color: Theme.spaceGlow; style: Text.Outline; styleColor: Theme.spaceGlowShadow
                         Text {
                             anchors.centerIn: parent; text: parent.text
-                            font: parent.font; color: "#188080"
+                            font: parent.font; color: Theme.spaceLabel
                             scale: 1.06; z: -1
                         }
                     }

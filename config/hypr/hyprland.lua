@@ -1,5 +1,9 @@
 -- PlutoDE Hyprland 0.56+ configuration, translated from PlutoDE i3.
 
+-- Appearance values are generated from the universal themes/pluto.toml source.
+local theme_path = os.getenv("PLUTO_THEME_FILE") or (os.getenv("HOME") .. "/.config/hypr/pluto-theme.lua")
+local pluto_theme = dofile(theme_path)
+
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 hl.env("XCURSOR_SIZE", "24")
@@ -29,16 +33,16 @@ hl.config({
 		gaps_in = 10,
 		gaps_out = 6,
 		border_size = 2,
-		col = { active_border = "rgb(008080)", inactive_border = "rgb(808080)" },
+		col = { active_border = "rgb(" .. pluto_theme.active_border:sub(2) .. ")", inactive_border = "rgb(" .. pluto_theme.inactive_border:sub(2) .. ")" },
 		resize_on_border = true,
 		layout = "dwindle",
 		allow_tearing = false,
 	},
 	decoration = {
 		rounding = 0,
-		active_opacity = 0.95,
-		inactive_opacity = 0.85,
-		fullscreen_opacity = 1.0,
+		active_opacity = pluto_theme.opacity_active,
+		inactive_opacity = pluto_theme.opacity_inactive,
+		fullscreen_opacity = pluto_theme.opacity_fullscreen,
 		dim_special = 0.0,
 		shadow = { enabled = true, range = 8, render_power = 3, color = 0x40000000, offset = { -5, -5 } },
 		blur = { enabled = false },

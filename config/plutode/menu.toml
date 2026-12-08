@@ -1,0 +1,2 @@
+# Search template used by the Rofi Web action. The query placeholder is URL encoded.
+search_url = "https://search.brave.com/search?q={query}"

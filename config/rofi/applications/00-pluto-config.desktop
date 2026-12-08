@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=00 Pluto Config
+Comment=Open Pluto configuration and documentation
+Exec=/bin/sh -c "\\$HOME/.config/rofi/scripts/command-centre.sh config"
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+NoDisplay=false

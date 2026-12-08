@@ -66,11 +66,24 @@ The compositor uses `output=""`, preferred mode, automatic position and automati
 
 The dock is duplicated per monitor but tests `Hyprland.focusedWorkspace`, so its visibility can depend on a different monitor. AudioVisualizer has no screen loop or screen assignment. These limitations were identified in source; only one monitor was available, so multi-monitor interaction was not tested.
 
-## Theme propagation
+## Theme ownership
 
-There is no shared generated theme pipeline. `Theme.qml` is the Quickshell singleton for common colours, font and bevels. Cockpit metal beams/cyan text and AudioVisualizer purple/blue gradients have additional literals. Rofi declares a separate darker palette. Hyprland borders and shadows have independent literals.
+`themes/pluto.toml` is the authoritative Pluto palette and typography source. `scripts/pluto_theme.py` validates and generates Quickshell `Theme.qml`, Hyprland Lua theme values, the Rofi palette, GTK CSS, Mako config and a JSON contract for optional dotfiles adapters. Edit TOML and render; generated adapters are outputs, not sources. `$primary` references let related values such as active borders, selection and ANSI cyan follow the common accent while preserving explicit per-app overrides. The vendored Chicago95 assets retain their upstream files and metadata.
 
-`appearance.sh` writes GNOME interface settings and cursor selection. GTK `settings.ini` files select Chicago95, JetBrains Mono 11 and a fixed `gtk-xft-dpi=122880` (120 DPI); that value is a machine/profile candidate, not auto-derived from the monitor. GTK3/4 theme CSS and `plutode-dark.css` come from `.themes/Chicago95`; per-user `gtk.css` imports `colors.css`, with GTK3 additionally carrying old XFCE/Whisker selectors. `colors.css` contains Breeze definitions. GTK CSS selector/provider precedence and individual application styling determine the result; changing Theme.qml cannot recolour GTK, Rofi or Mako. Libadwaita/application styling may differ; no blanket consistency is claimed.
+| Appearance owner | Current source | Scope and limitation |
+|---|---|---|
+| Quickshell common/local accents | `themes/pluto.toml` → `config/quickshell/Theme.qml` | Shared palette, cockpit metal/glow and audio visualizer colors |
+| Hyprland appearance | `themes/pluto.toml` → `config/hypr/pluto-theme.lua`, consumed in `hyprland.lua` | Active/inactive borders and opacity; layout, shadows and animation policy remain functional configuration |
+| Procedural wallpaper palette | `themes/pluto.toml` → `pluto-theme.lua`, merged by `read-starfield-config.lua` | Star/cloud colors; star motion and planet art remain separately configured |
+| Rofi | `themes/pluto.toml` → `config/rofi/theme.rasi`; layout in `plutode.rasi` | Generated palette explicitly defines normal, selected, active and urgent states so Rofi built-in colors no longer override Pluto tokens; its darker surface remains |
+| GTK preferences | `config/gtk/gtk-{3,4}.0/gtk.css` imports generated `plutode-theme.css` after `colors.css` | Generated semantic colors supplement Chicago95, whose upstream files and settings remain |
+| Chicago95 theme assets | `assets/themes/Chicago95/` | Vendored multi-toolkit theme with its own CSS, palettes, assets and upstream theme metadata; not generated from a Pluto token source |
+| GTK/icon/cursor selection | `config/hypr/scripts/appearance.sh` | Writes GNOME settings and MIME defaults; selects Chicago95, matching icons/cursor and dark preference |
+| SDDM theme | `config/sddm/themes/plutode-starfield/theme.conf` and QML | Separate greeter configuration; Ly is the active login manager, so this is not the live desktop theme |
+
+The optional `~/src/dotfiles/scripts/apply_theme.py` consumes generated `~/.config/plutode/theme.json`, or its standalone default when Pluto is unavailable. It generates Yazi, tmux and Alacritty palette files; Neovim reads the JSON optionally. Alacritty must use the dotfiles-owned entry point. SDDM and Libadwaita are not currently driven by the Pluto palette.
+
+`appearance.sh` writes GNOME interface settings and cursor selection. GTK `settings.ini` files select Chicago95, JetBrains Mono 11 and a fixed `gtk-xft-dpi=122880` (120 DPI); that value remains machine-specific. GTK3/4 theme CSS and `plutode-dark.css` come from Chicago95; generated Pluto CSS is imported afterward. Application CSS/provider precedence still applies; SDDM/Libadwaita are outside this first adapter set.
 
 The SDDM theme separately reads `theme.conf`, not the user's `starfield.lua`. `/etc/sddm.conf.d/90-plutode-theme.conf` and `kde_settings.conf` name different themes. Because SDDM is inactive, no effective greeter theme was observed; resolve that conflict before switching display managers.
 
@@ -102,4 +115,4 @@ Paths below are repository paths unless explicitly live-only. Check drift with `
 
 Extend the existing Background/Starfield composition for animated wallpapers instead of adding another opaque background process. Keep a single owner of the visible desktop surface and make the fallback explicit. Place desktop visualisations on a Bottom surface with a deliberate empty input mask, bounded frame rate and per-monitor policy; the live AudioVisualizer is a starting point only after its lifecycle failure and source ownership are resolved.
 
-Add new shell interfaces as QML components under `config/quickshell`, register needed types in `qmldir`, instantiate them in `shell.qml`, define their `UiState` lifecycle and IPC targets, and choose layer/keyboard/exclusion policy explicitly. Reusing the dormant launcher/overview requires restoring the missing state properties and event producer together; simply adding their names to `shell.qml` is incomplete. Test fullscreen, empty workspaces and multiple-monitor focus before approving deployment. No such changes were made in this audit.
+Add new shell interfaces as QML components under `config/quickshell`, register needed types in `qmldir`, instantiate them in `shell.qml`, define their `UiState` lifecycle and IPC targets, and choose layer/keyboard/exclusion policy explicitly. Reusing the dormant launcher/overview requires restoring the missing state properties and event producer together; simply adding their names to `shell.qml` is incomplete. The three proposed experiences need an explicit lifecycle and shared chrome policy before their renderer is chosen. Test fullscreen, empty workspaces and multiple-monitor focus before approving deployment. No experience switcher or new experience was implemented in this audit.

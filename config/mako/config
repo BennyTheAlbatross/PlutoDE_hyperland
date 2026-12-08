@@ -1,0 +1,6 @@
+# Generated from themes/pluto.toml; appearance only.
+font=JetBrains Mono 11
+background-color=#343a3c
+text-color=#f2f2f2
+border-color=#008080
+progress-color=over #008080

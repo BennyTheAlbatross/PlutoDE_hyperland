@@ -1,0 +1,54 @@
+name = "Pluto"
+schema = 1
+
+[palette]
+background = "#343a3c"
+foreground = "#f2f2f2"
+face = "#a8a8a8"
+light = "#d0d0d0"
+shadow = "#808080"
+dark = "#000000"
+primary = "#008080"
+secondary = "#4b5355"
+accent = "#40c0c0"
+selection = "$primary"
+highlight = "#d0d0d0"
+warning = "#c08000"
+error = "#800000"
+success = "#008000"
+active_border = "$primary"
+inactive_border = "#808080"
+rofi_background = "#343a3c"
+rofi_utility = "$secondary"
+rofi_shadow = "#202426"
+star_primary = "#dcecff"
+star_secondary = "#fff0cf"
+star_accent = "#c9d1ff"
+cloud_primary = "#063d52"
+cloud_secondary = "#25184d"
+space_metal_dark = "#202429"
+space_metal_mid = "#555d65"
+space_metal_light = "#78838d"
+space_metal_midlight = "#505860"
+space_metal_sheen = "#69737d"
+space_metal_edge = "#41484f"
+space_metal_base = "#65707a"
+space_stroke = "#87929d"
+space_glow = "#65ffff"
+space_glow_shadow = "#306aabab"
+space_label = "#188080"
+visualizer_high = "#c084fc"
+visualizer_mid = "#2563eb"
+visualizer_low = "#172554"
+
+[opacity]
+active = 0.95
+inactive = 0.85
+fullscreen = 1.0
+
+[typography]
+family = "JetBrains Mono"
+size = 11
+
+[terminal]
+ansi = ["#282828", "#cc241d", "#98971a", "#d79921", "#458588", "#b16286", "$primary", "#a89984", "#928374", "#fb4934", "#b8bb26", "#fabd2f", "#83a598", "#d3869b", "$accent", "#ebdbb2"]

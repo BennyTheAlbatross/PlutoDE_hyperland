@@ -1,75 +1,99 @@
 # Deployment and source of truth
 
-[Overview](../README.md) · [Files](FILES.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Audit](AUDIT.md)
+[Overview](../README.md) · [Files](FILES.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Audit](AUDIT.md) · [Roadmap](ROADMAP.md)
 
-## Verified current state
+## Current repository and live state
 
-The project checkout is `/home/boon/plutoDE-hyprland`, branch `main`, commit `74df05f1f83cbfc2af485fb7be67456e7272048e`. It was clean before this documentation audit. The sole local remote is `git@github.com:BennyTheAlbatross/PlutoDE_hyperland.git`; local `origin/main` points to the same commit. No fetch/push was performed, so remote freshness is not asserted. There are no additional local branches, historical reflog revisions or unreachable Git objects found by the audit.
+The canonical Pluto checkout is `/home/boon/plutoDE-hyprland`, branch `main`, at `8ae9e99` (`Reconcile PlutoDE live configuration`). It already contained uncommitted documentation work from Phase I when Phase II began; those edits were preserved. The local `origin/main` was fetched before the Phase II commit and remains at `74df05f`.
 
-Live `~/.config/hypr`, `quickshell`, `rofi`, `gtk-3.0`, `gtk-4.0`, deployed wallpaper directories and theme/icon/cursor roots are regular directories/files, not links to this checkout. Matching files and dated backups are consistent with copy-mode installation, followed by independent edits; the exact last command was not recorded. There is no import/synchronization tool in this project. The running shell explicitly reports the live `~/.config/quickshell/shell.qml` path.
+Live Hyprland and Quickshell files under `~/.config` are independent copies, not symlinks to this repository. After Phase II deployment, `./pluto status` reports all 16,824 manifest-owned files and links equal. The current transaction is `20261208-220125-eb40da6f`; its private snapshots and journal are under `~/.local/state/pluto`. Editing `config/...` changes repository source only; editing `~/.config/...` changes live input only. Use `pluto import` or `pluto deploy` with an exact reviewed plan to move changes between them.
 
-An agent editing `config/...` changes repository source only. An agent editing `~/.config/...` changes live input, often watched by the compositor/shell, without recording it in this Git repository. This explains how a clean repository can coexist with newer live features. [FILES](FILES.md) gives the complete mapping and drift list.
+## Which scripts copy configuration?
 
-`~/src/dotfiles` has its own import/export scripts and modified/untracked work. They cover Yazi and other CLI tools, not Hyprland/Quickshell. `~/plutoDE-i3` is a separate modified repository. `~/PlutoYazi` is another project directory without a detected Git root. These are dependencies or historical evidence, not alternative authoritative copies of this desktop.
+### Pluto DE repository
 
-## What the current installer actually does
+There is **no** `push_files.sh` or `pull_files.sh` in this repository. The current repository includes:
 
-`install.sh` hard-codes eleven source/destination deployments matching `manifests/files.tsv`; it does not parse that TSV. In default copy mode it:
+| Tool | Scope and behaviour | Safety/recovery |
+|---|---|---|
+| `./pluto deploy` | Copies explicitly managed files/links from this checkout to live paths. Writes a plan first; apply requires that plan and unchanged preconditions | Per-file atomic replacement, private snapshots and a transaction journal. No automatic reload. Multi-file operation is not atomic; rollback applies to completed deploy transactions |
+| `./pluto import` | Copies selected live files into their repository paths from an explicit plan | Refuses implicit deletion and checks both sides against the plan. It does not have a dedicated import rollback command; saved copies remain in the private object store |
+| `./pluto status`, `diff`, `doctor` | Read-only state, differences and checks | Desktop bus/socket checks may report unknown outside the active session |
+| `install.sh` | Legacy whole-root installation for fresh targets; handles 11 roots from hard-coded calls, not by reading the manifest | Has `--dry-run`, and backs up each existing target before removing and replacing the entire target. No transaction or built-in rollback; regeneration can alter tracked wallpaper outputs |
 
-1. Parses options and validates only that target home is an absolute non-root path.
-2. Requests confirmation unless dry-run/noninteractive.
-3. Runs `scripts/render-wallpapers.sh` in the repository, except in dry-run. This changes tracked output images even for an alternate target home.
-4. For each existing destination, creates a timestamped backup path and uses `cp -a`, then **`rm -rf` on the entire destination**.
-5. Creates the destination parent and either copies the repository tree or symlinks it (`--symlink`).
-6. Runs the deployed `appearance.sh` when installing to the current `$HOME`; this writes GSettings, MIME defaults and cursor state.
-7. Prints suggested Hyprland/Quickshell reload commands; it does not itself execute those reloads. Filesystem watchers may still react to changed live files.
+`./pluto` reads `manifests/deployment.json`; the legacy installer instead uses its hard-coded calls and `manifests/files.tsv` is descriptive only for that installer. The two mechanisms must not be treated as interchangeable.
 
-Backups reduce risk but do not make replacement a merge. Live-only idle config, scripts, QML, Python cache and GTK bookmarks would disappear from their live paths. Cava configuration is outside its manifest and would be left behind while its shell component is removed. Reinstalling this snapshot would also remove three opacity bindings, revert launcher mode and change file-manager preference.
+### Separate dotfiles repository
 
-There is no transaction across targets, rollback command, drift refusal, feature comparison, secret filter, dependency validation or explicit inventory of file ownership. A failure can leave a partly installed desktop. Backing up a previously symlinked destination with `cp -a` preserves the link, not an immutable snapshot of the linked repository content. `--non-interactive` does not mean safe, and the dry-run does not check that actual regeneration/deployment succeeds.
+`~/src/dotfiles/push_files.sh` and `pull_files.sh` exist in a **different Git repository**. It was `master` two commits ahead of its local `origin/master` tracking ref, with user edits to README/scripts/starship and untracked Bash, install helper and Neovim configuration. Those changes were preserved; Phase II added targeted theme and Alacritty integration files and edited tmux/push/pull scripts.
 
-## Backups and recovery sources
+The scripts accept `all`, individual groups (`nvim`, `yazi`, `starship`, `bash`, `zsh`, `tmux`, `alacritty`) or `theme`. The default mode is `--dry-run`; `--apply` writes only when a target is absent or identical, and stops on a differing existing config. `--force` is available for reviewed push replacements and snapshots old files/directories under `~/.local/state/dotfiles/backups/`. Pull snapshots the repository destination and refuses to write a Git-dirty target. Both merge directories without deleting stale destination files. Pull excludes generated `yazi/theme.toml` and does not copy installed helpers from `~/.local/bin` back to `yazi/scripts`.
 
-| Mechanism | Observed location and limitation |
-|---|---|
-| Installer copies | `~/.local/state/PlutoDE-Hyprland/backups/`; ten generations dated 20260828: 191144, 191635, 193758, 195845, 200907, 201837, 202540, 202758, 202953, 203420. They predate recent live changes |
-| SDDM installer | `/var/lib/plutode/backups/sddm/20261204-163015`; separate theme/config snapshots |
-| Manual desktop backup | `~/boon_BACKUPS/{hypr,quickshell,kitty,sway}`; older Super-based desktop |
-| Git | One initial Hyprland snapshot; six commits in the separate i3 repository. Does not recover uncommitted live evolution |
-| Runtime script state | `/run/user/<uid>/pluto-window-opacity-v2`, older opacity directory and `pluto-window-overlay`; transient per-window state, **not backups** |
+Both scripts pass `bash -n`. Only dry-run and syntax validation were used; no live dotfiles deployment or import was performed. Push has per-target conflict refusal and optional snapshot-backed force; pull checks each destination for Git dirt and snapshots before copying. The scripts are not multi-file transactions: an error can occur after an earlier group was copied. Review each dry-run and target-specific Git diff before `--apply`; use the timestamped snapshot directory for manual recovery. Missing sources warn and skip.
 
-Backup names and contents were inspected, but a full restoration was not attempted. Retention and creation are manual/installer-driven; no scheduled desktop backup job was established. See [recovery procedure](TROUBLESHOOTING.md#recovery-without-discarding-work).
+### Theme source and adapter workflow
 
-## Git-canonical workflow and implementation
+Pluto appearance source: `themes/pluto.toml`. Validate and render repository adapters:
 
-This checkout is the canonical source for portable files listed in `manifests/deployment.json`. Live destinations remain independent copies. The `pluto` interface implements file-level status, diff, import, deploy, rollback and doctor commands. Machine override layering and generated-asset management remain future work. Whole-directory symlink mode remains only in the legacy installer and is not used for updates.
+```bash
+python3 scripts/pluto_theme.py validate
+python3 scripts/pluto_theme.py render
+python3 scripts/pluto_theme.py render --check
+```
 
-1. Keep private state and snapshots under `~/.local/state/pluto`; never add them to Git.
-2. Use `./pluto status` to see repository/live differences and unmanaged live files. Use `./pluto import --select <repo/path> --plan /tmp/import.json` for selected live-only changes. Review `./pluto diff`, then apply with `./pluto import --apply /tmp/import.json`. Imports never delete source files.
-3. `manifests/deployment.json` owns explicit repository roots and target roots. It excludes caches, bookmarks and local overrides. Unmanaged live siblings are reported and preserved. A source-absent/live-present path can be imported; source deletion never implies live deletion.
-4. Keep portable source in `config/`; introduce a documented, ignored machine override file/directory for monitors, scaling, devices, preferred apps, hosts and mounts. The loader/precedence for such overrides must be implemented and documented in a later change; no override loader exists today.
-5. Run `./pluto diff` and `./pluto doctor`. The doctor checks shell/Lua/Python syntax where supported, links, runtime binding duplicates, compositor errors, Quickshell IPC, user services and drift.
-6. Plan an exact deploy: `./pluto deploy --select config/quickshell/Bar.qml --plan /tmp/deploy.json`. Review the plan and source/live diff before `./pluto deploy --apply /tmp/deploy.json`. Divergent unbased files require explicit `--reconcile`; the plan lists exact operations and destination preconditions.
-7. Each operation is atomic per file, with snapshots and a journal. A multi-file deployment can be interrupted between files; inspect the transaction record and rerun status before proceeding. No desktop reload/restart occurs automatically.
-8. Use `./pluto rollback <transaction-id> --plan /tmp/rollback.json` to review rollback, then apply the plan. Rollback refuses files changed since deployment unless `--reconcile` is explicitly supplied.
+To draft another theme, copy `themes/pluto.toml` to `themes/<name>.toml`, set `name`, then edit semantic tokens. A palette value may refer to another token as `"$primary"`; ANSI slots can also reference `$primary` or `$accent`. Validate and render the candidate with `--source themes/<name>.toml`, inspect the generated diff, then switch back by rendering `themes/pluto.toml`. Each replaced generated file is saved under `~/.local/state/pluto-theme/render-backups/<timestamp>/` first. New theme experiences are not included.
 
-This first version uses Python 3, Git and standard system tools; no additional package was installed. `pluto` does not commit, push, reload, run appearance scripts, generate wallpapers or install dependencies.
+For Pluto deployment, create a plan for the exact generated/source files shown by `./pluto status`, inspect it and its diff, then apply the reviewed plan. Include `config/hypr/hyprland.lua` whenever changing which generated theme values it consumes. The manager refuses to import paths listed in `manifests/deployment.json` as generated outputs. It does not reload any desktop process.
 
-## Command contract and limitations
+The Phase II plan `/tmp/pluto-phase2-deploy-plan-v3.json` had 19 operations, 10 creates, 9 replacements and no deletions. It is now applied as `20261208-220125-eb40da6f`; do not reapply the stale plan. To roll it back, plan `./pluto rollback 20261208-220125-eb40da6f --plan /tmp/pluto-phase2-rollback-plan.json`, review the diff, then apply with `./pluto rollback --apply /tmp/pluto-phase2-rollback-plan.json`.
 
-| Command | Required behaviour before it can be trusted |
-|---|---|
-| `pluto status` | Read-only Git state, managed drift, last deployment baseline and unmanaged live files |
-| `pluto diff` | Text/JSON diff for managed source and live files, optionally including deployed-base-to-live with `--base` |
-| `pluto deploy` | Plan first; optional selected paths; explicit apply; precondition checks, snapshots and journal |
-| `pluto import` | Plan selected live files into repository paths; refuses deletion; preserves edits through conflict checks |
-| `pluto rollback` | Plan/apply a named completed deployment reversal; refuses unexpected live edits unless reconciled |
-| `pluto doctor` | Read-only syntax, links, runtime errors/bindings, services and drift checks; no auto-repair |
+Optional dotfiles adapters read `~/.config/plutode/theme.json`; without it, their default comes from `~/src/dotfiles/themes/default.toml`:
 
-Commands provide machine-readable JSON as well as readable summaries. Runtime checks can report unknown when run in SSH or a sandbox without desktop sockets. The CLI must not execute every shortcut to test it: some power off, suspend, transfer files or invoke agents. Rollback and import are file-level operations; review their plans before applying.
+```bash
+cd ~/src/dotfiles
+./push_files.sh theme                 # preview
+./push_files.sh theme --apply         # write generated app theme adapters
+python3 scripts/apply_theme.py --check
+```
 
-## Private and machine-specific data
+Deploy dotfiles components only after reviewing their individual previews. The new tmux source differs from the live copy, so after review it needs `./push_files.sh tmux --force`; this stores a backup. The Alacritty entry point can use `./push_files.sh alacritty --apply` if its target is absent. Review Yazi and Neovim differences independently before choosing `--apply` or `--force`.
 
-`.gitignore` excludes Python caches, environment files, private key containers, and designated local override/secret paths. Manager state remains outside the repository. Do not copy `.codex` authentication/session files, `.ssh`, `.aws`, browser profiles, keyrings, NetworkManager connection secrets, `/var/lib/tailscale`, CopyQ history/keys, backups, logs, personal bookmarks or Yazi network credentials into this repository.
+Dotfiles rollback is separate from Pluto's transaction journal. `python3 scripts/apply_theme.py --rollback` restores the latest adapter generation if those files were not subsequently changed. For push copies, restore the exact paths from the timestamped `~/.local/state/dotfiles/backups/` directory. Generated `yazi/theme.toml` is deliberately excluded from pull; edit the Pluto TOML or dotfiles fallback source, not that live output. The Alacritty dotfiles entry point imports its generated palette. Theme application does not restart Alacritty, tmux, Yazi or Neovim; new launches/source reloads consume the new files. Hyprland needs `hyprctl reload` after a reviewed Lua deploy; GTK apps need reopening; Mako supports `makoctl reload`. No reload was performed.
 
-Hard-coded `/home/boon/.config/hypr/scripts/...` bindings, `/usr/bin/yazi`, fixed GTK DPI, preferred browser/file-manager IDs and external mount/network configuration limit portability. Treat them separately from reusable theme and keybinding intent. No private input data was imported into the audit evidence; the credential pattern scan found no matching private keys/tokens in tracked files, but it is not a comprehensive secret-scan guarantee.
+### Legacy Pluto installer details
+
+`install.sh` validates a non-root absolute target, asks for confirmation unless dry-run or noninteractive, runs the wallpaper generator outside dry-run, then backs up each existing destination with `cp -a`, removes that entire destination with `rm -rf`, and copies or symlinks the repository root. For the current home it then runs `appearance.sh`, changing GSettings, MIME defaults and cursor state. It prints reload suggestions but does not execute them. The backup is useful evidence, not a transactional rollback. Whole-directory symlink mode makes live files respond directly to repository changes.
+
+The separate privileged SDDM installer also backs up then replaces its theme root and writes an SDDM selector. It does not change the active Ly login manager. Do not use either legacy installer for routine updates to this live desktop.
+
+## Backups and recovery
+
+| Mechanism | Location | Limits |
+|---|---|---|
+| `pluto` state | `~/.local/state/pluto/` | Mode-restricted baseline, content objects and transaction journals. Rollback accepts completed deployment transactions, not dotfiles-script copies |
+| Audit preservation snapshot | `~/.local/state/PlutoDE-Hyprland/backups/implementation-20261206-172051/` | Repository and managed live snapshot from before the requested changes |
+| Legacy installer copies | `~/.local/state/PlutoDE-Hyprland/backups/<timestamp>/` | Per-root copies; a copied symlink may preserve a link rather than a resolved content snapshot |
+| Older desktop backups | `~/boon_BACKUPS/{hypr,quickshell,kitty,sway}` | Historical configs; not necessarily compatible with the current desktop |
+| Separate dotfiles Git | `~/src/dotfiles` | Independent history; preserve pre-existing uncommitted/untracked work. Push/pull snapshots under `~/.local/state/dotfiles/backups/` |
+
+For Pluto-managed files, plan rollback with `./pluto rollback <transaction-id> --plan /tmp/rollback.json`, inspect the exact reverse operations, then explicitly apply that plan. Save the current version before recovery; do not assume an old complete-directory backup is newer or more complete.
+
+## Safe optional integration with dotfiles
+
+Keep the repositories separate and make integration opt-in. Pluto currently depends on Alacritty and the Yazi executable for its Yazi hotkeys; its deployment manifest does not own `~/.config/yazi`, Neovim, tmux, Starship or shell startup files. The Yazi configuration and helper sources are owned by `~/src/dotfiles` today.
+
+For a future integration, give the dotfiles repository its own explicit ownership manifest and expose only selected groups such as `yazi` or `nvim` through a Pluto adapter. The adapter should call neither repository's broad `all` operation implicitly. It should show a per-file plan and diff, check both Git worktrees, snapshot destinations, refuse conflicts, and offer a reverse plan. Do not make desktop startup, a theme switch, or a Pluto deployment silently write into the separate repository. Preserve its current modifications and untracked files.
+
+Shared appearance should cross the repository boundary through a versioned theme-token contract and generated application outputs, not by copying entire repos or sourcing arbitrary shell configuration. See [visual/theme architecture](VISUAL_LAYERS.md#theme-ownership) and the [roadmap](ROADMAP.md).
+
+## Current `pluto` workflow
+
+```bash
+./pluto status
+./pluto diff --select config/quickshell/Bar.qml
+./pluto deploy --select config/quickshell/Bar.qml --plan /tmp/pluto-plan.json
+# Review the plan and diff before applying:
+./pluto deploy --apply /tmp/pluto-plan.json
+```
+
+`deploy` and `import` do not reload services, run appearance scripts, regenerate wallpapers, install dependencies, commit or push. Plan/apply protects the named file operations from intervening edits but does not provide whole-release atomicity. Review each script, generated asset and runtime action separately. Use the [pre-deployment checklist](TROUBLESHOOTING.md#before-deployment).
