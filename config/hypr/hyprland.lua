@@ -59,6 +59,7 @@ hl.config({
 	input = {
 		follow_mouse = 1,
 		sensitivity = 0,
+		kb_options = "caps:escape",
 		touchpad = { natural_scroll = true, tap_to_click = true, tap_and_drag = true },
 	},
 })

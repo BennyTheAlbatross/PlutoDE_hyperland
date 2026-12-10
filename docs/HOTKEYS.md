@@ -137,6 +137,7 @@ This reference covers configured Pluto bindings and the new Rofi menu navigation
 | Ctrl+B, [ then h/j/k/l | Move through scrollback in vi copy mode |
 | Ctrl+B, [ then v | Begin selection |
 | Ctrl+B, [ then y | Copy selection; send to Wayland clipboard when `wl-copy` is available |
+| Escape / Caps Lock, in copy mode | Exit copy mode |
 | Mouse click | Select pane/window |
 | Mouse wheel / drag | Scroll and select text in copy mode |
 | Ctrl+B, r | Reload `~/.tmux.conf` |
