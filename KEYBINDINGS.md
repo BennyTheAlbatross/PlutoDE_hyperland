@@ -7,3 +7,5 @@ The Rofi command centre keeps **Alt+Space** as its launcher shortcut. Type immed
 Rofi's existing Run mode remains available with **Shift+Right** / **Shift+Left** (next/previous mode).
 
 The dotfiles-owned tmux reference is included in [docs/HOTKEYS.md#tmux-dotfiles-repository](docs/HOTKEYS.md#tmux-dotfiles-repository). The tmux prefix remains **Ctrl+B**.
+
+In tmux copy mode, **Escape** exits; **Caps Lock** acts as an additional Escape key under the Hyprland XKB setting.
