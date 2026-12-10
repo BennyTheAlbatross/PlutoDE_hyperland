@@ -6,9 +6,12 @@ local pluto_theme = dofile(theme_path)
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "Chicago95_Standard_Cursors_Black")
+hl.env("XCURSOR_SIZE", "20")
+hl.env("HYPRCURSOR_SIZE", "20")
+hl.env("XCURSOR_THEME", "Pluto-Neon")
+hl.env("HYPRCURSOR_THEME", "Pluto-Neon")
+dofile(os.getenv("HOME") .. "/.config/hypr/cursor-shake.lua")
+
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 
@@ -16,6 +19,7 @@ hl.on("hyprland.start", function()
 	for _, command in ipairs({
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
 		"systemctl --user start hyprpolkitagent",
+        "systemctl --user start hypridle pluto-power-policy",
 		"nm-applet --indicator",
 		"blueman-applet",
 		"copyq --start-server",
@@ -29,9 +33,10 @@ hl.on("hyprland.start", function()
 end)
 
 hl.config({
+	cursor = { inactive_timeout = 5 },
 	general = {
-		gaps_in = 10,
-		gaps_out = 6,
+		gaps_in = 6,
+		gaps_out = 3,
 		border_size = 2,
 		col = { active_border = "rgb(" .. pluto_theme.active_border:sub(2) .. ")", inactive_border = "rgb(" .. pluto_theme.inactive_border:sub(2) .. ")" },
 		resize_on_border = true,
@@ -47,7 +52,7 @@ hl.config({
 		shadow = { enabled = true, range = 8, render_power = 3, color = 0x40000000, offset = { -5, -5 } },
 		blur = { enabled = false },
 	},
-	animations = { enabled = false },
+	animations = { enabled = true },
 	dwindle = {
 		preserve_split = true,
 		smart_split = false,
@@ -64,7 +69,47 @@ hl.config({
 	},
 })
 
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Animate workspace travel while keeping the other compositor effects disabled.
+hl.animation({ leaf = "global", enabled = false, speed = 3, bezier = "default" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "default", style = "slide" })
+
+-- Live horizontal motion is sent in-process to the shell over compositor IPC.
+-- Keep numeric cycling (including empty orbits and the 10 <-> 1 boundary).
+local swipe = { distance = 0, workspace = 1, monitor = "" }
+local function swipe_event(phase, value)
+    hl.dispatch(hl.dsp.event("pluto-workspace," .. phase .. "," .. swipe.workspace .. "," .. swipe.monitor .. "," .. tostring(value or 0)))
+end
+hl.gesture({ fingers = 3, direction = "horizontal", action = {
+    start = function(event)
+        local workspace = hl.get_active_workspace()
+        local monitor = hl.get_active_monitor()
+        swipe.workspace = workspace and workspace.id or 1
+        swipe.monitor = monitor and monitor.name or ""
+        swipe.distance = event.delta and event.delta.x or 0
+        swipe_event("start", 0)
+        swipe_event("update", swipe.distance / 300)
+    end,
+    update = function(event)
+        swipe.distance = math.max(-300, math.min(300, swipe.distance + event.delta.x))
+        swipe_event("update", swipe.distance / 300)
+    end,
+    finish = function(event)
+        local commit = not event.cancelled and math.abs(swipe.distance) >= 90
+        local target = swipe.workspace
+        if commit then
+            target = ((swipe.workspace - 1 + (swipe.distance < 0 and 1 or -1)) % 10) + 1
+        end
+        swipe_event("finish", commit and (swipe.distance < 0 and -1 or 1) or 0)
+        if commit then hl.dispatch(hl.dsp.focus({ workspace = target })) end
+    end,
+} })
+-- Shell gestures are functional settings shared by Neon and Classic.
+hl.gesture({ fingers = 3, direction = "up", disable_inhibit = true, action = function()
+    hl.exec_cmd("qs ipc --newest call shellGestures up")
+end })
+hl.gesture({ fingers = 3, direction = "down", disable_inhibit = true, action = function()
+    hl.exec_cmd("qs ipc --newest call shellGestures down")
+end })
 
 local mod = "ALT"
 local function bind(keys, action, flags)
@@ -75,7 +120,7 @@ bind("Return", hl.dsp.exec_cmd("alacritty"))
 bind("SHIFT + Return", hl.dsp.exec_cmd("alacritty --class pluto-floating-terminal"))
 bind("Q", hl.dsp.window.close())
 bind("SPACE", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-launcher.sh"))
-bind("SHIFT + V", hl.dsp.exec_cmd("copyq toggle"))
+bind("SHIFT + V", hl.dsp.exec_cmd("qs ipc --newest call clipboard toggle"))
 bind("SHIFT + F", hl.dsp.exec_cmd("/home/boon/.config/hypr/scripts/launch-yazi.sh"), {
 	dont_inhibit = true,
 	allow_input_capture = true,
@@ -101,8 +146,15 @@ hl.bind("ALT + SHIFT + B", hl.dsp.exec_cmd("/home/boon/.config/hypr/scripts/togg
 })
 hl.bind("SUPER + SHIFT + Return", hl.dsp.exec_cmd("/home/boon/.config/hypr/scripts/toggle-terminal-overlay.sh"))
 hl.bind("SUPER_L", hl.dsp.exec_cmd("qs ipc call cockpit toggle"), { release = true })
+-- Prefer the newest shell: during a refresh, an older Quickshell instance may
+-- still be alive briefly and may not have the launcher IPC target yet.
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("qs ipc --newest call launcher toggle"), {
+	description = "Open the native Pluto application launcher",
+})
 hl.bind("SUPER + CTRL + SPACE", hl.dsp.exec_cmd("qs ipc call power toggle"))
 hl.bind("SUPER + CTRL + X", hl.dsp.exec_cmd("qs ipc call codex toggle"))
+
+hl.bind("ALT + P", hl.dsp.exec_cmd("qs ipc --newest call joplin toggle"), { description = "Toggle Joplin notes" })
 
 local directions = { J = "l", K = "d", L = "u", semicolon = "r" }
 for key, direction in pairs(directions) do
@@ -257,4 +309,13 @@ hl.window_rule({
 	match = { class = "^(quickshell)$" },
 	float = true,
 	center = true,
+})
+
+-- Joplin is a normal Quickshell toplevel, managed by the compositor.
+hl.window_rule({
+    name = "floating-joplin-notes",
+    match = { class = "^org[.]quickshell$", title = "^Pluto Joplin$" },
+    float = true,
+    center = true,
+    size = "900 620",
 })

@@ -24,7 +24,7 @@ This is a layer-order model, not an unconditional ordering above fullscreen. Hyp
 | Animated wallpaper | `qs`, `Background.qml`, Bottom/1 (observed; `aboveWindows: false`) | One full-screen black surface per monitor, ignores reserved zones |
 | Starfield and planet | `Starfield.qml` and two `Image` items inside Background | Canvas/clouds first, images above it; image opacity crossfade 550 ms |
 | Audio spectrum | `qs`, live-only `AudioVisualizer.qml`, explicit Bottom/1 (observed) | Bottom 140 logical pixels, transparent, empty input mask; no keyboard; one default-screen instance |
-| Top bar | `Bar.qml`, explicit Top/2, switches to Overlay/3 with cockpit | One per screen, 32 logical pixels, reserves 32 pixels; hide/remap on cockpit state change |
+| Top bar | `Bar.qml`, explicit Top/2, switches to Overlay/3 with cockpit | One per screen, now 24 logical pixels, reserves 24 pixels; hide/remap on cockpit state change |
 | Dock | `Dock.qml`, `aboveWindows: true` (Top by PanelWindow mapping; not mapped at snapshot) | 166×54 at bottom centre per screen, no reserved zone; only while cockpit open and focused workspace has zero windows |
 | Cockpit | `CommandCenter.qml`, explicit Overlay/3 (observed even when closed) | Focused monitor, top margin 32, no exclusion; empty input mask while closed, exclusive keyboard focus while open |
 | Help | `Help.qml`, explicit Overlay/3 | Focused monitor, full-screen input region when open; non-focusable; click outside/Close/Alt+Shift+H dismisses |
@@ -32,7 +32,8 @@ This is a layer-order model, not an unconditional ordering above fullscreen. Hyp
 | PowerMenu | `PowerMenu.qml`, top panel | Configured but its `powerOpen` flag is never opened by the normal toggle path |
 | Notifications | `mako`, installed default `layer=top` | No user/system Mako config found; no notification mapped in snapshot; default documented by installed `mako(5)` |
 | Rofi | Separate launcher process; not mapped during audit | Live script explicitly supplies `plutode.rasi`; exact mapped layer/fullscreen behaviour not measured |
-| AppLauncher / SolarOverview | Live-only QML, explicit Overlay | Dormant: not instantiated. Type registration does not create surfaces |
+| AppLauncher | `AppLauncher.qml`, explicit Overlay | Active compact bar on the focused monitor; exclusive keyboard focus while open; Apps shows recent launches/windows, Config shows searchable repository entries |
+| SolarOverview | Live-only QML, explicit Overlay | Dormant: not instantiated. Type registration does not create surfaces |
 | Terminal/window overlays | Alacritty/selected application, not layer-shell | Special workspace or floating/pinned window; compositor rules and scripts determine opacity/stacking |
 | SDDM starfield | Separate greeter Qt scene | Inactive; not a layer in the user's Hyprland session |
 
@@ -52,7 +53,7 @@ Each Background uses its own monitor's active workspace. IDs 1–9 select planet
 
 ## Window effects and fullscreen
 
-`config/hypr/hyprland.lua` defines square corners, 2-pixel borders, 10-pixel inner/6-pixel outer gaps, active opacity 0.95, inactive 0.85 and fullscreen 1.0. Blur and compositor animations are disabled. Shadows are enabled with range 8, render power 3, colour `0x40000000`, offset −5/−5. Application alpha can multiply with compositor opacity; the defaults are not necessarily the final perceived transparency.
+`config/hypr/hyprland.lua` defines square corners, 2-pixel borders, 6-pixel inner/3-pixel outer gaps, active opacity 0.95, inactive 0.85 and fullscreen 1.0. Blur and compositor animations are disabled. Shadows are enabled with range 8, render power 3, colour `0x40000000`, offset −5/−5. Application alpha can multiply with compositor opacity; the defaults are not necessarily the final perceived transparency.
 
 The `opaque-fullscreen` window rule sets `1.0 1.0`; the later class-specific terminal-overlay rule sets 0.68, floating/fullscreen and `special:terminal silent`. The terminal overlay is shown/hidden through `togglespecialworkspace`. The ordinary window-overlay script floats and pins a window, raises its z-order and requests 0.8 override opacity. It is not a true layer-shell always-on-top surface and cannot promise to appear above all compositor overlays.
 
@@ -116,3 +117,20 @@ Paths below are repository paths unless explicitly live-only. Check drift with `
 Extend the existing Background/Starfield composition for animated wallpapers instead of adding another opaque background process. Keep a single owner of the visible desktop surface and make the fallback explicit. Place desktop visualisations on a Bottom surface with a deliberate empty input mask, bounded frame rate and per-monitor policy; the live AudioVisualizer is a starting point only after its lifecycle failure and source ownership are resolved.
 
 Add new shell interfaces as QML components under `config/quickshell`, register needed types in `qmldir`, instantiate them in `shell.qml`, define their `UiState` lifecycle and IPC targets, and choose layer/keyboard/exclusion policy explicitly. Reusing the dormant launcher/overview requires restoring the missing state properties and event producer together; simply adding their names to `shell.qml` is incomplete. The three proposed experiences need an explicit lifecycle and shared chrome policy before their renderer is chosen. Test fullscreen, empty workspaces and multiple-monitor focus before approving deployment. No experience switcher or new experience was implemented in this audit.
+
+
+## Pluto Neon theme — prepared 2026-12-09
+
+The authored `themes/pluto.toml` now defines **Pluto Neon**: navy surfaces, cyan focus and line icons, violet secondary accents, mint success, amber warning and pink error. Selection is a deep cyan surface with pale text; bright cyan is reserved for indicators. Normal text contrast against the four main surfaces ranges from 7.22:1 to 15.21:1. Default compositor opacity is 1.0 for active/inactive/fullscreen windows to keep colors stable; the existing opacity controls remain available.
+
+The generator also owns the sixteen `config/quickshell/icons/*.svg` glyphs; they are listed as generated sources in the deployment manifest. Shared buttons and panels use flat, one-pixel borders. QML text uses `Theme.foreground`, not the former black ink token. GTK3/4 adapters now cover backgrounds, headers, views, inputs, selection, progress, menus and common Libadwaita named colors. Vendored Chicago95 files and icon/cursor selections are preserved. App-specific CSS and sandboxed applications can override user CSS; browser pages, Electron content, Qt apps, login greeters and third-party icon artwork are not guaranteed to follow GTK tokens. The dormant SolarOverview retains some legacy art. This is coverage of the configured desktop and supported adapters, not a claim that arbitrary applications are fully themed.
+
+Independent dotfiles sources were updated only in `scripts/apply_theme.py` and `nvim/lua/plugins/pluto-theme.lua`. Yazi selection, tmux pane/status/mode colors, Alacritty ANSI/cursor/selection, Starship's existing color roles and Neovim surfaces/syntax/diagnostics/Lualine now use the same contract. The Starship renderer preserves the source prompt layout and maps its six existing hexadecimal color roles; new custom colors require an explicit adapter update. Neovim still keeps its normal standalone behavior when the optional Pluto contract is absent.
+
+**Prepared, not deployed.** The 41-file Pluto plan is `/tmp/pluto-neon-deploy-plan.json`. Companion app outputs and a file-level entrypoint plan are under `/tmp/pluto-neon-apps/`; inspect `deployment.json`. Alacritty needs its missing entrypoint, Neovim needs only the new plugin adapter, and the live tmux entrypoint needs its optional theme source line. Preserve all other live settings and snapshot each target; do not copy complete dotfiles directories or run broad push scripts. Applying theme changes is a separate approval step. The SVG in `screenshots/pluto-neon-preview.svg` is a design specimen, not a running-desktop screenshot.
+
+Validation: theme validation and regeneration check passed; GTK3/4 CSS providers reported no parsing errors; generated SVG/XML, Lua and app TOML parsed; text contrast checks passed. QML lint passed for 14 changed components; Help, AppLauncher, PowerMenu and CodexMenu returned silent exit 255 both before and after the theme edits. Doctor reports the existing missing `hyprsunset`, expected undeployed drift, and unavailable desktop IPC/bus access. No runtime visual verification or reload has occurred.
+
+Recovery: pre-theme authored QML/icons, Rofi layout, theme and generator are preserved under `~/.local/state/pluto-theme/neon-before/`; the two independent dotfiles adapter sources are in its `dotfiles/` subdirectory. Restore only reviewed affected paths from that snapshot to preserve the earlier uncommitted work; generated adapters also have per-file render backups. For any later live deployment, record its transaction ID and use `pluto rollback <id>` through a reviewed reverse plan. Separate app output writes need their own per-file snapshots. Reload Hyprland after Lua restoration, allow watched QML to reload, reload Mako, and reopen affected GTK/terminal/editor apps as appropriate; no session restart is needed.
+
+The Joplin bar button uses a notebook SVG from the shared glyph generator (primary theme stroke, matching line weight); Classic supplies its own notebook artwork in `themes/classic-icons/joplin.svg`. Regenerate it with the other theme adapters.

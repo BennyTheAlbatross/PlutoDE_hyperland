@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
@@ -60,6 +61,30 @@ Scope {
         UiState.overviewOpen = open
         settleAnimation.to = open ? 1 : 0
         settleAnimation.start()
+    }
+
+    function open() {
+        UiState.closePopups()
+        UiState.codexOpen = false
+        settle(true)
+    }
+
+    IpcHandler {
+        target: "overview"
+        function toggle(): void {
+            if (UiState.overviewOpen) overview.settle(false)
+            else overview.open()
+        }
+        function open(): void { overview.open() }
+        function close(): void { overview.settle(false) }
+    }
+
+    Connections {
+        target: UiState
+        function onOverviewOpenChanged() {
+            settleAnimation.to = UiState.overviewOpen ? 1 : 0
+            settleAnimation.start()
+        }
     }
 
     function visit(id) {
@@ -131,9 +156,10 @@ Scope {
             color: "transparent"
 
             Rectangle {
-                anchors.fill: parent
+                width: parent.width
+                height: parent.height
+                y: -height * (1 - overview.progress)
                 color: "#050a18"
-                opacity: overview.progress
 
                 Image {
                     anchors.fill: parent
@@ -153,12 +179,6 @@ Scope {
                     height: parent.height - 32
                     anchors.centerIn: parent
                     spacing: 10
-                    opacity: overview.progress
-                    scale: 1.65 - 0.65 * overview.progress
-
-                    transform: Translate {
-                        y: -110 * (1 - overview.progress)
-                    }
 
                     RowLayout {
                         Layout.fillWidth: true
@@ -172,7 +192,7 @@ Scope {
                                 font.bold: true
                             }
                             Text {
-                                text: "Nine planetary workspaces  •  select a planet to travel"
+                                text: "Occupied planetary workspaces  •  empty orbits stay blank"
                                 color: Theme.separator
                                 font.family: Theme.font
                                 font.pixelSize: 11
@@ -206,6 +226,8 @@ Scope {
                                     && Hyprland.focusedWorkspace.id === modelData.id
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
+                                opacity: windows.length > 0 ? 1 : 0
+                                enabled: windows.length > 0
                                 hoverEnabled: true
                                 onClicked: overview.visit(modelData.id)
 
@@ -286,7 +308,7 @@ Scope {
                                         height: Math.min(56, parent.height * 0.32)
                                         color: "#d0a8a8a8"
                                         border.width: 1
-                                        border.color: Theme.dark
+                                        border.color: Theme.shadow
 
                                         RowLayout {
                                             anchors.fill: parent
@@ -298,11 +320,11 @@ Scope {
                                                 implicitHeight: 28
                                                 color: planetButton.active ? Theme.teal : Theme.face
                                                 border.width: 1
-                                                border.color: Theme.dark
+                                                border.color: Theme.shadow
                                                 Text {
                                                     anchors.centerIn: parent
                                                     text: modelData.id
-                                                    color: planetButton.active ? Theme.light : Theme.dark
+                                                    color: planetButton.active ? Theme.ink : Theme.ink
                                                     font.family: Theme.font
                                                     font.bold: true
                                                 }
@@ -314,7 +336,7 @@ Scope {
                                                 Text {
                                                     Layout.fillWidth: true
                                                     text: modelData.name
-                                                    color: Theme.dark
+                                                    color: Theme.ink
                                                     font.family: Theme.font
                                                     font.bold: true
                                                     font.pixelSize: 13
@@ -324,7 +346,7 @@ Scope {
                                                     text: planetButton.windows.length === 0
                                                         ? "Empty orbit"
                                                         : planetButton.windows.length + (planetButton.windows.length === 1 ? " program" : " programs")
-                                                    color: Theme.dark
+                                                    color: Theme.ink
                                                     opacity: 0.72
                                                     font.family: Theme.font
                                                     font.pixelSize: 10
@@ -349,7 +371,7 @@ Scope {
                                             Text {
                                                 visible: planetButton.windows.length > 4
                                                 text: "+" + (planetButton.windows.length - 4)
-                                                color: Theme.dark
+                                                color: Theme.ink
                                                 font.family: Theme.font
                                                 font.bold: true
                                             }
@@ -363,7 +385,7 @@ Scope {
                                         height: 22
                                         color: Theme.teal
                                         border.width: 1
-                                        border.color: Theme.dark
+                                        border.color: Theme.shadow
                                         Text {
                                             id: activeLabel
                                             anchors.centerIn: parent

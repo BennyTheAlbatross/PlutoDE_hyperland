@@ -4,7 +4,7 @@ import QtQuick.Controls.Basic
 Button {
     id: root
     property color buttonColor: Theme.face
-    property color textColor: Theme.dark
+    property color textColor: buttonColor === Theme.selection ? Theme.selectionText : Theme.ink
     property url iconSource: ""
     property int iconSize: 17
     implicitHeight: 24
@@ -32,25 +32,11 @@ Button {
         }
     }
     background: Rectangle {
-        color: root.down ? Qt.darker(root.buttonColor, 1.12) : root.buttonColor
+        color: root.down ? Theme.selection : root.hovered ? Theme.utility : root.buttonColor
+        radius: 3
         border.width: 1
-        border.color: Theme.dark
-        Rectangle {
-            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
-            height: 1; color: root.down ? Theme.shadow : Theme.light
-        }
-        Rectangle {
-            anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 1 }
-            width: 1; color: root.down ? Theme.shadow : Theme.light
-        }
-        Rectangle {
-            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 1 }
-            height: 1; color: root.down ? Theme.light : Theme.shadow
-        }
-        Rectangle {
-            anchors { right: parent.right; top: parent.top; bottom: parent.bottom; margins: 1 }
-            width: 1; color: root.down ? Theme.light : Theme.shadow
-        }
+        border.color: root.activeFocus || root.hovered ? Theme.teal : Theme.shadow
     }
+
     HoverHandler { cursorShape: Qt.PointingHandCursor }
 }

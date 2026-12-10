@@ -10,7 +10,8 @@ Baseline observations are dated 2026-12-06; this mapping was reconciled afterwar
 |---|---|---|
 | `config/hypr` | `$HOME/.config/hypr` | Independent copy; 4 live-only, 5 different, 11 same |
 | `config/quickshell` | `$HOME/.config/quickshell` | Independent copy; 3 live-only, 33 same, 3 different |
-| `config/rofi` | `$HOME/.config/rofi` | Independent copy; 1 same |
+| `config/rofi/plutode.rasi`, `theme.rasi`, `scripts/` | `$HOME/.config/rofi/...` | Rofi's style and menu-action scripts |
+| `config/rofi/applications/` | `$HOME/.local/share/applications/plutode/` | XDG application entries consumed by Rofi `drun` |
 | `config/gtk/gtk-3.0` | `$HOME/.config/gtk-3.0` | Independent copy; 27 same, 1 live-only |
 | `config/gtk/gtk-4.0` | `$HOME/.config/gtk-4.0` | Independent copy; 1 live-only, 3 same |
 | `wallpapers/rendered` | `$HOME/Pictures/plutode/rendered` | Independent copy; 9 same |
@@ -70,17 +71,17 @@ All Q entries are authored QML/type-registration text. Normal apply is shell fil
 | Q/`shell.qml` | ShellRoot component list; active entry point, differs live | All instantiated component files; live adds AudioVisualizer |
 | Q/`qmldir` | Local types/singletons; active registration, differs live | Files listed here; registration is not instantiation |
 | Q/`Theme.qml` | Shared palette/font singleton; active | JetBrains Mono; not a theme generator |
-| Q/`UiState.qml` | Popup state and toggle functions; active | power toggle routes to cockpit; no launcher/overview properties |
+| Q/`UiState.qml` | Repository now contains native launcher state and Super-tap chord guard; live state remains Phase II until deployment | Quickshell IPC surfaces |
 | Q/`Background.qml` | Per-screen Bottom background, planet switching and crossfade; active | Starfield, Lua reader/config, planet overlays, Hyprland model |
 | Q/`Starfield.qml` | Procedural canvas stars/clouds; active child | config values and Timer; no external wallpaper process |
-| Q/`Bar.qml` | 32px per-screen bar, centered focused-app controls, workspace buttons, clock and menu buttons; active | Hyprland, UPower, scripts, playerctl polling; no SystemTray renderer |
+| Q/`Bar.qml` | 24px per-screen bar, centered focused-app controls, workspace buttons, clock and menu buttons; active | Hyprland, UPower, scripts, playerctl polling; no SystemTray renderer |
 | Q/`Dock.qml` | Cockpit/empty-workspace dock; instantiated and conditionally visible | DockButton, Chicago95 icons, alacritty, Brave desktop ID and Nautilus |
 | Q/`PlutoButton.qml` | Beveled shared button; active child | Qt Controls.Basic, local icons/Theme |
 | Q/`DockButton.qml` | Dock icon button and tooltip; active child | Qt Controls.Basic, Theme and icon path |
-| Q/`CockpitPanel.qml` | Framed cockpit panel; active child | Theme |
+| Q/`CockpitPanel.qml` | Slim one-pixel framed cockpit panel; active child | Theme |
 | Q/`CockpitLabel.qml` | Cockpit text styling; active child | Theme |
 | Q/`CockpitToggle.qml` | Checkbox/toggle styling; active child | CockpitLabel, Qt Controls.Basic |
-| Q/`CommandCenter.qml` | Always-mapped Overlay cockpit, IPC and telemetry controls; active | cockpit-status.py, network/audio/power commands, UPower, media, scripts |
+| Q/`CommandCenter.qml` | Always-mapped Overlay cockpit with slimmer panels, IPC and telemetry controls; active | cockpit-status.py, network/audio/power commands, UPower, media, scripts |
 | Q/`VolumeMenu.qml` | Volume slider/mute popup; instantiated | wpctl; 500ms poll while open |
 | Q/`CalendarMenu.qml` | Month view and navigation; instantiated | SystemClock, focused-monitor selection |
 | Q/`TailscaleMenu.qml` | Device list, copy address and file picker; instantiated | tailscale, tailscale-action.sh, Qt Dialogs/portal |
@@ -89,7 +90,7 @@ All Q entries are authored QML/type-registration text. Normal apply is shell fil
 | Q/`Help.qml` | Hotkey guide overlay; instantiated; IPC active | Manual text duplicates bindings; update together with `docs/HOTKEYS.md` |
 | Q/`icons/*.svg` | SVG artwork used by shell; all local references checked | Source assets, no generation step; all mapped copies match |
 | Q/`AudioVisualizer.qml` | Instantiated Bottom surface; imported from live | Cava, `config/cava/quickshell.conf`; worker remains unverified; startup Process |
-| Q/`AppLauncher.qml` | Registered but not instantiated; dormant | DesktopEntries, missing UiState/event integration; Escape handler inactive |
+| Q/`AppLauncher.qml` | Active native Apps/Config launcher; compact search bar, three recent apps, searchable repository/documentation options | Quickshell DesktopEntries and state file, Hyprland client focus history, Alacritty/Neovim/Yazi; Super+Space IPC binding |
 | Q/`SolarOverview.qml` | Registered but not instantiated; dormant | Hyprland/planet icons, missing UiState/event integration |
 
 ### Theme, launcher, assets and login
@@ -175,7 +176,8 @@ These have **no deployment ownership in this repository**. “Used” can mean u
 | `config/gtk/gtk-{3,4}.0/plutode-theme.css` | Corresponding `~/.config/gtk-*` paths | Shared semantic GTK tokens imported after Chicago95 `colors.css` | Generated | Reopen GTK apps; Libadwaita may differ |
 | `config/mako/config` | `~/.config/mako/config` | Notification font, background, text and accent border | Generated appearance-only file | Mako reload/restart needed after deployment; not performed |
 | `config/plutode/theme.json` | `~/.config/plutode/theme.json` | Optional cross-repository JSON theme contract | Generated; import is refused | Dotfiles adapters read on application; this file is the only Pluto-owned handoff |
-| `config/rofi/scripts/command-centre.sh` and `applications/*.desktop` | `~/.config/rofi/...` | Config/Web menu actions and pinned Rofi rows | Hand-maintained | Next launcher invocation; selected files open repository paths |
+| `config/rofi/scripts/command-centre.sh` | `~/.config/rofi/scripts/command-centre.sh` | Config/Web search action handlers | Hand-maintained | Next invocation; Config directories open in Yazi, files in Neovim, Web query is URL-encoded |
+| `config/rofi/applications/*.desktop` | `~/.local/share/applications/plutode/*.desktop` | XDG desktop entries discoverable by Rofi `drun` | Hand-maintained | Separate app-data destination; a reviewed plan is required to deploy |
 | `~/src/dotfiles/themes/default.toml` | Dotfiles repository | Standalone dotfiles theme fallback | Hand-maintained | Independent from Pluto; consumed when export is absent |
 | `~/src/dotfiles/scripts/apply_theme.py` | Dotfiles repository tool | Generates Alacritty, tmux and Yazi theme files; Neovim Lua adapter reads Pluto JSON | Hand-maintained generator | Not part of Pluto manifest; see deployment instructions |
 | `~/src/dotfiles/alacritty/alacritty.toml`, `.tmux.conf`, `nvim/lua/plugins/pluto-theme.lua` | Dotfiles push targets/Neovim tree | Terminal theme import, tmux behavior and optional Neovim palette | Hand-maintained | Dotfiles repository owns these app configs |
@@ -196,3 +198,15 @@ These have **no deployment ownership in this repository**. “Used” can mean u
 ## File ownership and future edits
 
 Do not directly edit rendered planet PNGs, generated theme adapters or bytecode as source. Theme edits begin in `themes/pluto.toml`; the independent dotfiles fallback begins in its own `themes/default.toml`. Vendor compiled cursor assets should be regenerated only through their reviewed source/build process. Pluto and dotfiles own separate application config paths; JSON is the only shared theme contract.
+
+Pluto Neon cursors: GPL-3.0 Bibata Modern Ice 2.0.7 derivative, rebuilt by `scripts/build_neon_cursors.py` from the retained release archive. The complete Xcursor theme is managed at `assets/cursors/Pluto-Neon` -> `~/.local/share/icons/Pluto-Neon`. Normal size is 28; `config/hypr/cursor-shake.lua` samples cursor position every 40 ms and requires four reversals plus 240 px of travel within 600 ms. A shake enlarges to 84 for 1.2 seconds, then restores 28; ordinary sweeps and large warps do not trigger it. No plugin or extra daemon. Cursor env, appearance startup script, GSettings and `hyprctl setcursor` agree. Reload Hyprland after deploying the Lua files and theme; existing client apps may need reopening to pick up their client-side theme. Roll back the exact Pluto transaction, restore the former GSettings theme/size and run `hyprctl setcursor Chicago95_Standard_Cursors_Black 24`.
+
+Joplin dropdown: `config/quickshell/JoplinMenu.qml` uses `python3 config/hypr/scripts/joplin-notes.py` to read `~/.config/joplin-desktop/database.sqlite` in SQLite read-only mode. No server credentials or network access are needed. It shows the last locally synced, decrypted, non-deleted notes; keep Joplin synced for current content. Bodies display as Markdown source. `xdg-open` delegates editing to Joplin’s registered URI handler. Deploy the menu, helper, Bar, UiState, shell, qmldir, Help and Hyprland binding together. Shared Theme tokens supply all colors and fonts. Roll back the resulting file-level Pluto transaction and reload Hyprland.
+
+Desktop refinements: cursor normal/shake sizes are 20/60, with env/GSettings/startup values aligned. Bar start opens fullscreenLauncher; empty overview positions are transparent and disabled. ClipboardMenu.qml reads the existing CopyQ history via clipboard-history.py, supports search and checked selection, and retains no disk cache. BatteryWarning.qml displays a dismissible, slowly flashing themed overlay at <=5% on battery. `pluto-power-policy.service` independently polls sysfs every five seconds and requests logind poweroff at <=2% while discharging; `hypridle` calls the same helper with --idle after 900 seconds to suspend only on battery, respecting idle inhibitors. Unit source is config/systemd/user/pluto-power-policy.service. Dependencies: Python standard library, CopyQ, hypridle, systemd/logind, UPower and notify-send.
+
+JoplinMenu.qml owns its local fullscreen state: F11 or Fullscreen/Restore changes PanelWindow anchors, margins and layer. It stretches to the focused monitor on Overlay while fullscreen, retaining existing notebook/search/draft state.
+
+JoplinMenu.qml now uses FloatingWindow, with a specific org.quickshell + Pluto Joplin title rule in hyprland.lua. Its fullscreen state belongs to Hyprland. Editing motions live in JoplinVim.js; API create/update is in joplin-create.py and revision data comes from joplin-notes.py.
+
+Current editor files: NvimEditor.qml draws the real Neovim grid; joplin-nvim.py owns the embedded process/RPC transport and joplin-nvim.lua owns Joplin buffers/write hooks/pane mappings. Deploy these with JoplinMenu.qml and qmldir. JoplinVim.js is no longer consumed.

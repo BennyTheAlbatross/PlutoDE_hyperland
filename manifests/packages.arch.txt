@@ -22,3 +22,10 @@ xdg-desktop-portal-hyprland
 qt6-wayland
 ?pavucontrol
 nemo
+neovim
+python
+python-msgpack
+hypridle
+upower
+libnotify
+wl-clipboard

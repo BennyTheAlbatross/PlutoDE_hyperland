@@ -1,9 +1,44 @@
-/* Generated from themes/pluto.toml. */
-@define-color plutode_bg #343a3c;
-@define-color plutode_fg #f2f2f2;
-@define-color plutode_accent #008080;
-@define-color plutode_selection #008080;
-* { font-family: "JetBrains Mono"; font-size: 11pt; }
-*:selected { background-color: @plutode_selection; color: @plutode_fg; }
-entry selection { background-color: @plutode_selection; color: @plutode_fg; }
-button:checked { background-color: @plutode_accent; color: @plutode_fg; }
+/* Generated from themes/pluto.toml; shared GTK3/GTK4 palette. */
+@define-color theme_bg_color #0b101b;
+@define-color theme_fg_color #dce7f5;
+@define-color theme_base_color #0b101b;
+@define-color theme_text_color #dce7f5;
+@define-color theme_selected_bg_color #285975;
+@define-color theme_selected_fg_color #dce7f5;
+@define-color borders #3a5877;
+@define-color accent_bg_color #285975;
+@define-color accent_fg_color #dce7f5;
+@define-color accent_color #41d9e8;
+@define-color window_bg_color #0b101b;
+@define-color window_fg_color #dce7f5;
+@define-color view_bg_color #0b101b;
+@define-color view_fg_color #dce7f5;
+@define-color headerbar_bg_color #20334b;
+@define-color headerbar_fg_color #dce7f5;
+@define-color sidebar_bg_color #20334b;
+@define-color sidebar_fg_color #dce7f5;
+@define-color card_bg_color #20334b;
+@define-color card_fg_color #dce7f5;
+@define-color popover_bg_color #20334b;
+@define-color popover_fg_color #dce7f5;
+@define-color dialog_bg_color #20334b;
+@define-color dialog_fg_color #dce7f5;
+@define-color error_color #ff7b99;
+@define-color warning_color #f2c879;
+@define-color success_color #6de0bd;
+* { font-family: "JetBrains Mono"; font-size: 11pt; text-shadow: none; -gtk-icon-shadow: none; }
+window, dialog, .background { background-color: @window_bg_color; color: @window_fg_color; }
+headerbar, toolbar, menubar, .sidebar, popover, menu { background-image: none; background-color: @headerbar_bg_color; color: @headerbar_fg_color; border-color: @borders; box-shadow: none; }
+.view, treeview, textview, textview text, list, entry { background-color: @view_bg_color; color: @view_fg_color; }
+button, entry, spinbutton, combobox, notebook > header { background-image: none; background-color: #20334b; color: #dce7f5; border: 1px solid @borders; border-radius: 3px; box-shadow: none; }
+button:hover { background-color: #2b4563; border-color: #41d9e8; }
+button:checked, button:active, row:selected, *:selected, selection { background-image: none; background-color: #285975; color: #dce7f5; }
+entry:focus, button:focus { border-color: #41d9e8; outline-color: #41d9e8; }
+check, radio, switch { background-image: none; background-color: #0b101b; border: 1px solid @borders; box-shadow: none; }
+check:checked, radio:checked, switch:checked { background-image: none; background-color: #285975; color: #41d9e8; border-color: #41d9e8; }
+scale trough, progressbar trough { background-image: none; background-color: #2b4563; border-color: @borders; }
+scale highlight, progressbar progress { background-image: none; background-color: #41d9e8; border-color: #41d9e8; }
+scrollbar slider { background-image: none; background-color: #3a5877; border-radius: 3px; }
+separator { background-color: @borders; }
+*:disabled { color: #a4b9d1; }
+tooltip { background-color: #20334b; color: #dce7f5; border: 1px solid #3a5877; }

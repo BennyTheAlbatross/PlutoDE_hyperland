@@ -1,0 +1,55 @@
+# Pluto Neon: dark navy surfaces, cyan focus, violet secondary signals.
+name = "Pluto Neon"
+schema = 1
+
+[palette]
+background = "#0b101b"
+foreground = "#dce7f5"
+face = "#20334b"
+light = "#a4b9d1"
+shadow = "#3a5877"
+dark = "#060a12"
+primary = "#41d9e8"
+secondary = "#2b4563"
+accent = "#b59aff"
+selection = "#285975"
+highlight = "#a4b9d1"
+warning = "#f2c879"
+error = "#ff7b99"
+success = "#6de0bd"
+active_border = "$primary"
+inactive_border = "$shadow"
+rofi_background = "$background"
+rofi_utility = "$secondary"
+rofi_shadow = "$shadow"
+star_primary = "#b8e7f2"
+star_secondary = "#a4b9d1"
+star_accent = "$accent"
+cloud_primary = "#0c293a"
+cloud_secondary = "#201937"
+space_metal_dark = "$background"
+space_metal_mid = "$face"
+space_metal_light = "$secondary"
+space_metal_midlight = "$face"
+space_metal_sheen = "$secondary"
+space_metal_edge = "$shadow"
+space_metal_base = "$face"
+space_stroke = "$primary"
+space_glow = "$primary"
+space_glow_shadow = "#3041d9e8"
+space_label = "$primary"
+visualizer_high = "$accent"
+visualizer_mid = "$primary"
+visualizer_low = "$secondary"
+
+[opacity]
+active = 1.0
+inactive = 1.0
+fullscreen = 1.0
+
+[typography]
+family = "JetBrains Mono"
+size = 11
+
+[terminal]
+ansi = ["#141e30", "#ff7b99", "#6de0bd", "#f2c879", "#82aaff", "#b59aff", "$primary", "#a4b9d1", "#5c7391", "#ff9bb2", "#92efd2", "#ffdda0", "#a4c1ff", "#cebdff", "#87edf5", "$foreground"]

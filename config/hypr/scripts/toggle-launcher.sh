@@ -3,9 +3,8 @@
 if pgrep -x rofi >/dev/null; then
     pkill -x rofi
 else
-    # Config and Web are pinned as the first two 00/01 desktop entries. With no
-    # text, Down selects Config and the second Down selects Web; typing continues
-    # to filter and launch applications immediately.
-    exec rofi -config "$HOME/.config/rofi/plutode.rasi" -no-sort -modi drun,run -show drun
+    # Sorting keeps the numbered Pluto Config/Web desktop entries at the top
+    # when the query is empty; application search remains the default drun mode.
+    exec rofi -config "$HOME/.config/rofi/plutode.rasi" -sort -modi drun,run -show drun
 fi
 

@@ -17,29 +17,22 @@ Canvas {
     readonly property int framesPerSecond: Math.max(1, config.frames_per_second || 30)
     readonly property real spawnRadius: Math.max(0.1, config.spawn_radius || 0.62)
     readonly property real centerDrift: Math.max(0, config.center_drift || 0.025)
-    readonly property string primaryColor: config.star_color_primary || "#dcecff"
-    readonly property string secondaryColor: config.star_color_secondary || "#fff0cf"
-    readonly property string accentColor: config.star_color_accent || "#c9d1ff"
+    readonly property string primaryColor: config.star_color_primary || Theme.starPrimary
+    readonly property string secondaryColor: config.star_color_secondary || Theme.starSecondary
+    readonly property string accentColor: config.star_color_accent || Theme.starAccent
     readonly property real accentChance: Math.max(0, Math.min(1, config.accent_chance || 0.16))
     readonly property bool cloudsEnabled: config.clouds_enabled !== false
     readonly property int cloudCount: Math.max(0, config.cloud_count || 3)
     readonly property real cloudOpacity: Math.max(0, Math.min(0.15, config.cloud_opacity || 0.032))
     readonly property real cloudCycle: Math.max(8, config.cloud_cycle_seconds || 48)
-    readonly property string cloudPrimary: config.cloud_color_primary || "#063d52"
-    readonly property string cloudSecondary: config.cloud_color_secondary || "#25184d"
+    readonly property string cloudPrimary: config.cloud_color_primary || Theme.cloudPrimary
+    readonly property string cloudSecondary: config.cloud_color_secondary || Theme.cloudSecondary
 
-    function rgb(hex) {
-        const value = String(hex).replace("#", "")
-        return {
-            r: parseInt(value.slice(0, 2), 16),
-            g: parseInt(value.slice(2, 4), 16),
-            b: parseInt(value.slice(4, 6), 16)
-        }
-    }
-
-    function rgba(hex, alpha) {
-        const color = rgb(hex)
-        return "rgba(" + color.r + "," + color.g + "," + color.b + "," + alpha + ")"
+    function rgba(value, alpha) {
+        // Both configured strings and theme colors are normalized by Qt.
+        // Invalid transitional values must not abort the entire Canvas frame.
+        const color = Qt.color(value || "#b8e7f2")
+        return Qt.rgba(color.r, color.g, color.b, alpha).toString()
     }
 
     function makeStar(randomDepth) {
@@ -97,6 +90,11 @@ Canvas {
         requestPaint()
     }
 
+    onPrimaryColorChanged: rebuild()
+    onSecondaryColorChanged: rebuild()
+    onAccentColorChanged: rebuild()
+    onCloudPrimaryChanged: rebuild()
+    onCloudSecondaryChanged: rebuild()
     onStarCountChanged: rebuild()
     onCloudCountChanged: rebuild()
     Component.onCompleted: rebuild()

@@ -19,3 +19,8 @@ CockpitToggle 1.0 CockpitToggle.qml
 AppLauncher 1.0 AppLauncher.qml
 SolarOverview 1.0 SolarOverview.qml
 AudioVisualizer 1.0 AudioVisualizer.qml
+FullscreenLauncher 1.0 FullscreenLauncher.qml
+JoplinMenu 1.0 JoplinMenu.qml
+ClipboardMenu 1.0 ClipboardMenu.qml
+BatteryWarning 1.0 BatteryWarning.qml
+NvimEditor 1.0 NvimEditor.qml

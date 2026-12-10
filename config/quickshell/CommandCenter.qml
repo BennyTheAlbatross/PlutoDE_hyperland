@@ -22,7 +22,11 @@ Scope {
     IpcHandler {
         target: "cockpit"
         readonly property bool opened: UiState.commandCenterOpen
-        function toggle(): void { UiState.toggleCommandCenter() }
+        function toggle(): void {
+            if (UiState.consumeSuperTap())
+                return
+            UiState.toggleCommandCenter()
+        }
         function openCockpit(): void { if (!UiState.commandCenterOpen) UiState.toggleCommandCenter() }
         function closeCockpit(): void { UiState.commandCenterOpen = false }
     }
@@ -67,7 +71,7 @@ Scope {
                         [l,t,r,t],[r,t,r,b],[r,b,l,b],[l,b,l,t]]
                     ctx.lineCap = "square"
                     ctx.lineJoin = "miter"
-                    for (const style of [{c:Theme.spaceMetalDark,w:32},{c:Theme.spaceMetalMid,w:28}]) {
+                    for (const style of [{c:Theme.spaceMetalDark,w:28},{c:Theme.spaceMetalMid,w:24}]) {
                         ctx.strokeStyle = style.c; ctx.lineWidth = style.w
                         ctx.beginPath()
                         for (const line of lines) {
@@ -82,16 +86,16 @@ Scope {
                     metal.addColorStop(0.5,Theme.spaceMetalSheen)
                     metal.addColorStop(0.7,Theme.spaceMetalEdge)
                     metal.addColorStop(1,Theme.spaceMetalBase)
-                    ctx.strokeStyle = metal; ctx.lineWidth = 24
+                    ctx.strokeStyle = metal; ctx.lineWidth = 20
                     ctx.beginPath()
                     for (const line of lines) {
                         ctx.moveTo(line[0],line[1]); ctx.lineTo(line[2],line[3])
                     }
                     ctx.stroke()
                     ctx.strokeStyle = Theme.spaceStroke; ctx.lineWidth = 1
-                    ctx.strokeRect(l-11,t-11,cockpit.side+22,cockpit.side+22)
+                    ctx.strokeRect(l-9,t-9,cockpit.side+18,cockpit.side+18)
                     ctx.strokeStyle = Theme.spaceMetalEdge
-                    ctx.strokeRect(l+11,t+11,cockpit.side-22,cockpit.side-22)
+                    ctx.strokeRect(l+9,t+9,cockpit.side-18,cockpit.side-18)
                 }
             }
 
@@ -100,9 +104,9 @@ Scope {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: cockpit.topEdge - height - 32
                 width: Math.min(cockpit.side + 120, parent.width - 80)
-                height: 48
+                height: 44
                 Column {
-                    anchors { fill: parent; margins: 6 }
+                    anchors { fill: parent; margins: 5 }
                     spacing: 2
                     CockpitLabel {
                         width: parent.width; text: "NOW PLAYING"
@@ -127,12 +131,12 @@ Scope {
             }
 
             CockpitPanel {
-                anchors { top: parent.top; horizontalCenter: parent.horizontalCenter; topMargin: 14 }
-                width: powerRow.implicitWidth + 24; height: 48
+                anchors { top: parent.top; horizontalCenter: parent.horizontalCenter; topMargin: 12 }
+                width: powerRow.implicitWidth + 20; height: 44
                 RowLayout {
                     id: powerRow
                     anchors.centerIn: parent
-                    spacing: 8
+                    spacing: 6
                     PlutoButton { text: "Power off"; onClicked: root.run(["systemctl","poweroff"]) }
                     PlutoButton { text: "Sleep"; onClicked: root.run(["systemctl","suspend"]) }
                     PlutoButton { text: "Log off"; onClicked: root.run(["hyprctl", "dispatch", "exit"]) }
@@ -145,14 +149,14 @@ Scope {
             }
 
             CockpitPanel {
-                x: 24
+                x: 20
                 y: cockpit.topEdge + (cockpit.side - height) / 2
-                width: Math.max(220, Math.min(330, cockpit.leftEdge - 60))
-                height: audioColumn.implicitHeight + 24
+                width: Math.max(210, Math.min(320, cockpit.leftEdge - 60))
+                height: audioColumn.implicitHeight + 20
                 ColumnLayout {
                     id: audioColumn
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                    spacing: 10
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10 }
+                    spacing: 8
                     CockpitLabel { text: "LIGHT & SOUND"; font.bold: true }
                     CockpitToggle {
                         text: "Night light"; checked: root.data.night === true
@@ -190,14 +194,14 @@ Scope {
 
             CockpitPanel {
                 anchors.right: parent.right
-                anchors.rightMargin: 24
+                anchors.rightMargin: 20
                 y: cockpit.topEdge + (cockpit.side - height) / 2
-                width: Math.max(220, Math.min(330, cockpit.leftEdge - 60))
-                height: networkColumn.implicitHeight + 24
+                width: Math.max(210, Math.min(320, cockpit.leftEdge - 60))
+                height: networkColumn.implicitHeight + 20
                 ColumnLayout {
                     id: networkColumn
-                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                    spacing: 9
+                    anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10 }
+                    spacing: 8
                     CockpitLabel { text: "CONNECTIONS"; font.bold: true }
                     CockpitToggle {
                         text: "Wi-Fi"; checked: root.data.wifi === true
@@ -218,7 +222,7 @@ Scope {
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: cockpit.topEdge + cockpit.side - 62
-                spacing: 24
+                spacing: 18
                 Repeater {
                     model: ["CPU " + Math.round(root.cpu) + "%", "RAM " + (root.data.memory || 0) + "%",
                         UPower.displayDevice && UPower.displayDevice.isLaptopBattery
@@ -238,11 +242,11 @@ Scope {
             }
 
             CockpitPanel {
-                anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 22 }
-                width: tailRow.implicitWidth + 28; height: 54
+                anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 20 }
+                width: tailRow.implicitWidth + 22; height: 50
                 RowLayout {
                     id: tailRow
-                    anchors.centerIn: parent; spacing: 14
+                    anchors.centerIn: parent; spacing: 10
                     CockpitToggle {
                         text: "Tailscale"; checked: root.data.tailscale === "Running"
                         onClicked: root.run([Quickshell.shellDir + "/../hypr/scripts/tailscale-action.sh",checked ? "up" : "down"])

@@ -10,8 +10,20 @@
       "target": ".config/quickshell"
     },
     {
-      "source": "config/rofi",
-      "target": ".config/rofi"
+      "source": "config/rofi/plutode.rasi",
+      "target": ".config/rofi/plutode.rasi"
+    },
+    {
+      "source": "config/rofi/theme.rasi",
+      "target": ".config/rofi/theme.rasi"
+    },
+    {
+      "source": "config/rofi/scripts",
+      "target": ".config/rofi/scripts"
+    },
+    {
+      "source": "config/rofi/applications",
+      "target": ".local/share/applications/plutode"
     },
     {
       "source": "config/plutode",
@@ -60,6 +72,14 @@
     {
       "source": "config/nwg-drawer/drawer.css",
       "target": ".config/nwg-drawer/drawer.css"
+    },
+    {
+      "source": "assets/cursors/Pluto-Neon",
+      "target": ".local/share/icons/Pluto-Neon"
+    },
+    {
+      "source": "config/systemd/user/pluto-power-policy.service",
+      "target": ".config/systemd/user/pluto-power-policy.service"
     }
   ],
   "exclude_names": [
@@ -80,6 +100,23 @@
     "config/gtk/gtk-3.0/plutode-theme.css",
     "config/gtk/gtk-4.0/plutode-theme.css",
     "config/mako/config",
-    "config/plutode/theme.json"
+    "config/plutode/theme.json",
+    "config/quickshell/icons/yazi.svg",
+    "config/quickshell/icons/clipboard.svg",
+    "config/quickshell/icons/battery.svg",
+    "config/quickshell/icons/start.svg",
+    "config/quickshell/icons/codex.svg",
+    "config/quickshell/icons/wifi.svg",
+    "config/quickshell/icons/tailscale.svg",
+    "config/quickshell/icons/close-window.svg",
+    "config/quickshell/icons/terminal.svg",
+    "config/quickshell/icons/bluetooth.svg",
+    "config/quickshell/icons/browser.svg",
+    "config/quickshell/icons/files.svg",
+    "config/quickshell/icons/float-window.svg",
+    "config/quickshell/icons/application.svg",
+    "config/quickshell/icons/command-planet.svg",
+    "config/quickshell/icons/audio.svg",
+    "config/quickshell/icons/joplin.svg"
   ]
 }

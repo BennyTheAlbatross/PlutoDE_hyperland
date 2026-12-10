@@ -26,7 +26,7 @@ Scope {
             anchors.margins: 2
             color: Theme.face
             border.width: 2
-            border.color: Theme.dark
+            border.color: Theme.shadow
 
             ColumnLayout {
                 anchors { fill: parent; margins: 7 }
@@ -53,7 +53,7 @@ Scope {
                         x: slider.leftPadding + slider.availableWidth / 2 - 4
                         y: slider.topPadding
                         width: 8; height: slider.availableHeight
-                        color: Theme.dark; border.width: 1; border.color: Theme.shadow
+                        color: Theme.background; border.width: 1; border.color: Theme.shadow
                         Rectangle {
                             x: 2
                             width: 4
@@ -66,7 +66,7 @@ Scope {
                     handle: Rectangle {
                             x: slider.leftPadding + slider.availableWidth / 2 - width / 2
                             y: slider.topPadding + slider.visualPosition * (slider.availableHeight - height)
-                            width: 24; height: 14; color: Theme.face; border.width: 1; border.color: Theme.dark
+                            width: 24; height: 14; color: Theme.face; border.width: 1; border.color: Theme.shadow
                             Rectangle {
                                 anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
                                 height: 1; color: Theme.light
@@ -88,7 +88,7 @@ Scope {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     text: Math.round(slider.value * 100) + "%"
-                    font.family: Theme.font; color: Theme.dark
+                    font.family: Theme.font; color: Theme.ink
                 }
                 PlutoButton { Layout.alignment: Qt.AlignHCenter; text: "X"; onClicked: UiState.volumeOpen = false }
             }

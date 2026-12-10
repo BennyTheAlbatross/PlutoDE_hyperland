@@ -40,12 +40,12 @@ Scope {
 
         Rectangle {
             anchors.fill: parent; anchors.margins: 2
-            color: Theme.face; border.width: 2; border.color: Theme.dark
+            color: Theme.face; border.width: 2; border.color: Theme.shadow
             ColumnLayout {
                 anchors { fill: parent; margins: 7 }
                 spacing: 5
                 Rectangle {
-                    Layout.fillWidth: true; implicitHeight: 48; color: Theme.teal
+                    Layout.fillWidth: true; implicitHeight: 48; color: Theme.selection
                     Column {
                         anchors.centerIn: parent
                         Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatDateTime(clock.date, "HH:mm:ss"); color: Theme.light; font.family: Theme.font; font.pixelSize: 20; font.bold: true }
@@ -55,7 +55,7 @@ Scope {
                 RowLayout {
                     Layout.fillWidth: true
                     PlutoButton { text: "◀"; onClicked: popup.moveMonth(-1) }
-                    Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: popup.monthNames[popup.shownMonth] + " " + popup.shownYear; font.family: Theme.font; font.bold: true; color: Theme.dark }
+                    Text { Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter; text: popup.monthNames[popup.shownMonth] + " " + popup.shownYear; font.family: Theme.font; font.bold: true; color: Theme.ink }
                     PlutoButton { text: "▶"; onClicked: popup.moveMonth(1) }
                 }
                 GridLayout {
@@ -70,10 +70,10 @@ Scope {
                             required property int modelData
                             Layout.fillWidth: true; implicitHeight: 25
                             readonly property bool today: modelData > 0 && modelData === clock.date.getDate() && popup.shownMonth === clock.date.getMonth() && popup.shownYear === clock.date.getFullYear()
-                            color: today ? Theme.teal : Theme.face
+                            color: today ? Theme.selection : Theme.face
                             border.width: modelData > 0 ? 1 : 0
                             border.color: today ? Theme.dark : Theme.shadow
-                            Text { anchors.centerIn: parent; text: modelData > 0 ? modelData : ""; color: parent.today ? Theme.light : Theme.dark; font.family: Theme.font; font.pixelSize: 11 }
+                            Text { anchors.centerIn: parent; text: modelData > 0 ? modelData : ""; color: parent.today ? Theme.ink : Theme.ink; font.family: Theme.font; font.pixelSize: 11 }
                         }
                     }
                 }

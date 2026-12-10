@@ -54,8 +54,8 @@ Scope {
             required property var modelData
             screen: modelData
             anchors { top: true; left: true; right: true }
-            implicitHeight: 32
-            exclusiveZone: 32
+            implicitHeight: 24
+            exclusiveZone: 24
             WlrLayershell.layer: UiState.commandCenterOpen ? WlrLayer.Overlay : WlrLayer.Top
             Connections {
                 target: UiState
@@ -68,11 +68,11 @@ Scope {
 
             Rectangle {
                 id: leftSegment
-                x: 3; y: 2; width: leftCluster.width + 12; height: 28
+                x: 3; y: 1; width: leftCluster.width + 12; height: 22
                 color: Theme.face; border.width: 1; border.color: Theme.teal; z: -1
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 2 }
-                    height: 1; color: Theme.light
+                    height: 1; color: Theme.shadow
                 }
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 2 }
@@ -80,11 +80,11 @@ Scope {
                 }
             }
             Rectangle {
-                x: centerCluster.x - 6; y: 2; width: centerCluster.width + 12; height: 28
+                x: centerCluster.x - 6; y: 1; width: centerCluster.width + 12; height: 22
                 color: Theme.face; border.width: 1; border.color: Theme.teal; z: -1
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 2 }
-                    height: 1; color: Theme.light
+                    height: 1; color: Theme.shadow
                 }
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 2 }
@@ -92,11 +92,11 @@ Scope {
                 }
             }
             Rectangle {
-                x: rightCluster.x - 6; y: 2; width: rightCluster.width + 12; height: 28
+                x: rightCluster.x - 6; y: 1; width: rightCluster.width + 12; height: 22
                 color: Theme.face; border.width: 1; border.color: Theme.teal; z: -1
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 2 }
-                    height: 1; color: Theme.light
+                    height: 1; color: Theme.shadow
                 }
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 2 }
@@ -114,12 +114,7 @@ Scope {
                     implicitWidth: 30
                     iconSource: Qt.resolvedUrl("icons/start.svg")
                     Accessible.name: "Application launcher"
-                    onClicked: {
-                        UiState.powerOpen = false
-                        UiState.volumeOpen = false
-                        UiState.calendarOpen = false
-                        Quickshell.execDetached([Quickshell.shellDir + "/../hypr/scripts/toggle-launcher.sh"])
-                    }
+                    onClicked: Quickshell.execDetached(["qs", "ipc", "--newest", "call", "fullscreenLauncher", "toggle"])
                 }
 
                 Repeater {
@@ -130,8 +125,8 @@ Scope {
                     PlutoButton {
                         required property var modelData
                         text: modelData.id + ":" + modelData.name
-                        buttonColor: modelData.focused ? Theme.teal : (modelData.urgent ? Theme.urgent : Theme.face)
-                        textColor: modelData.focused || modelData.urgent ? Theme.light : Theme.dark
+                        buttonColor: modelData.focused ? Theme.selection : (modelData.urgent ? Theme.urgent : Theme.face)
+                        textColor: modelData.urgent ? Theme.light : modelData.focused ? Theme.selectionText : Theme.ink
                         onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + modelData.id + " })")
                     }
                 }
@@ -156,10 +151,10 @@ Scope {
                     visible: onThisScreen
                     anchors.verticalCenter: parent.verticalCenter
                     width: visible ? titleContents.implicitWidth + 6 : 0
-                    height: 24
-                    color: Theme.teal
+                    height: 20
+                    color: Theme.selection
                     border.width: 1
-                    border.color: Theme.dark
+                    border.color: Theme.shadow
 
                     Row {
                         id: titleContents
@@ -202,7 +197,7 @@ Scope {
                     id: clockButton
                     visible: !UiState.commandCenterOpen
                     text: Qt.formatDateTime(clock.date, "ddd dd MMM  HH:mm")
-                    buttonColor: Theme.teal
+                    buttonColor: Theme.selection
                     textColor: Theme.light
                     onClicked: UiState.toggleCalendar()
                 }
@@ -216,14 +211,19 @@ Scope {
 
                 PlutoButton {
                     text: ""; iconSource: Qt.resolvedUrl("icons/clipboard.svg"); Accessible.name: "Clipboard"
-                    buttonColor: Theme.utility
-                    onClicked: Quickshell.execDetached(["copyq", "toggle"])
+                    buttonColor: UiState.clipboardOpen ? Theme.selection : Theme.utility
+                    onClicked: UiState.toggleClipboard()
                 }
                 PlutoButton {
                     text: ""; iconSource: Qt.resolvedUrl("icons/codex.svg"); iconSize: 18
                     Accessible.name: "Codex and ChatGPT"
-                    buttonColor: UiState.codexOpen ? Theme.teal : Theme.utility
+                    buttonColor: UiState.codexOpen ? Theme.selection : Theme.utility
                     onClicked: UiState.toggleCodex()
+                }
+                PlutoButton {
+                    text: ""; iconSource: Qt.resolvedUrl("icons/joplin.svg"); Accessible.name: "Joplin notes (Alt+P)"
+                    buttonColor: UiState.joplinOpen ? Theme.selection : Theme.utility
+                    onClicked: UiState.toggleJoplin()
                 }
                 PlutoButton {
                     text: ""; iconSource: Qt.resolvedUrl("icons/tailscale.svg"); Accessible.name: "Tailscale devices"
@@ -246,7 +246,7 @@ Scope {
                     iconSource: Qt.resolvedUrl("icons/command-planet.svg")
                     iconSize: 20
                     Accessible.name: "Command center"
-                    buttonColor: UiState.commandCenterOpen ? Theme.teal : Theme.utility
+                    buttonColor: UiState.commandCenterOpen ? Theme.selection : Theme.utility
                     onClicked: UiState.toggleCommandCenter()
                 }
             }

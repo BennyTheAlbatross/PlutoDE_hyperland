@@ -19,10 +19,10 @@ Scope {
         focusable: true
         implicitWidth: 440; implicitHeight: 125; color: Theme.face
         Rectangle {
-            anchors.fill: parent; anchors.margins: 2; color: Theme.face; border.width: 2; border.color: Theme.dark
+            anchors.fill: parent; anchors.margins: 2; color: Theme.face; border.width: 2; border.color: Theme.shadow
             ColumnLayout {
                 anchors { fill: parent; margins: 8 }
-                Rectangle { Layout.fillWidth: true; implicitHeight: 28; color: Theme.teal; Text { anchors.centerIn: parent; text: "Power"; color: Theme.light; font.family: Theme.font; font.bold: true } }
+                Rectangle { Layout.fillWidth: true; implicitHeight: 28; color: Theme.selection; Text { anchors.centerIn: parent; text: "Power"; color: Theme.light; font.family: Theme.font; font.bold: true } }
                 RowLayout {
                     Layout.fillWidth: true
                     PlutoButton { Layout.fillWidth: true; text: "Suspend"; onClicked: Quickshell.execDetached(["systemctl", "suspend"]) }

@@ -26,33 +26,14 @@ Button {
         y: -implicitHeight - 6
         x: Math.round((root.width - implicitWidth) / 2)
         contentItem: Text { text: root.label; color: Theme.light; font.family: Theme.font; font.pixelSize: 11 }
-        background: Rectangle { color: Theme.teal; border.width: 1; border.color: Theme.dark }
+        background: Rectangle { color: Theme.face; border.width: 1; border.color: Theme.shadow }
     }
 
     background: Rectangle {
-        color: root.down ? Qt.darker(Theme.face, 1.12) : Theme.face
+        color: root.down ? Theme.selection : root.hovered ? Theme.utility : Theme.face
+        radius: 3
         border.width: 1
-        border.color: Theme.dark
-        Rectangle {
-            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 1 }
-            height: 2
-            color: root.down ? Theme.shadow : Theme.light
-        }
-        Rectangle {
-            anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 1 }
-            width: 2
-            color: root.down ? Theme.shadow : Theme.light
-        }
-        Rectangle {
-            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 1 }
-            height: 2
-            color: root.down ? Theme.light : Theme.shadow
-        }
-        Rectangle {
-            anchors { right: parent.right; top: parent.top; bottom: parent.bottom; margins: 1 }
-            width: 2
-            color: root.down ? Theme.light : Theme.shadow
-        }
+        border.color: root.activeFocus || root.hovered ? Theme.teal : Theme.shadow
     }
 
     HoverHandler { cursorShape: Qt.PointingHandCursor }

@@ -9,17 +9,17 @@ configuration {
     background-color: transparent; text-color: @ink;
 }
 
-window { width: 620px; border: 2px; border-color: @dark; background-color: @face; padding: 3px; }
-mainbox { spacing: 3px; padding: 6px; border: 2px; border-color: @shadow; background-color: @face; }
-inputbar { spacing: 8px; padding: 7px; border: 2px; border-color: @shadow; background-color: @utility; children: [ prompt, entry ]; }
+window { width: 620px; border: 1px; border-color: @dark; background-color: @face; padding: 3px; }
+mainbox { spacing: 3px; padding: 6px; border: 1px; border-color: @shadow; background-color: @face; }
+inputbar { spacing: 8px; padding: 7px; border: 1px; border-color: @shadow; background-color: @utility; children: [ prompt, entry ]; }
 prompt { text-color: @accent; }
 entry { text-color: @ink; placeholder: "Type to search..."; placeholder-color: @light; }
 message { padding: 5px; background-color: @face; }
 textbox { text-color: @ink; }
 listview { lines: 8; columns: 1; fixed-height: false; spacing: 3px; margin: 5px 0 0; scrollbar: true; background-color: @face; }
 scrollbar { width: 12px; handle-color: @teal; background-color: @utility; border: 1px; border-color: @dark; }
-element { spacing: 8px; padding: 6px; border: 2px; border-color: @shadow; background-color: @barface; text-color: @dark; }
-element selected { border-color: @shadow; background-color: @teal; text-color: @light; }
-element urgent { background-color: @urgent; text-color: @light; }
+element { spacing: 8px; padding: 6px; border: 1px; border-color: @shadow; background-color: @barface; text-color: @ink; }
+element selected { border-color: @shadow; background-color: @selection; text-color: @ink; }
+element urgent { background-color: @urgent; text-color: @dark; }
 element-icon { size: 20px; }
 element-text { vertical-align: 0.5; }

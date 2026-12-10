@@ -45,7 +45,7 @@ Scope {
             anchors.margins: 2
             color: Theme.face
             border.width: 2
-            border.color: Theme.dark
+            border.color: Theme.shadow
 
             ColumnLayout {
                 anchors { fill: parent; margins: 8 }
@@ -57,7 +57,7 @@ Scope {
                         Layout.fillWidth: true
                         text: "Tailscale — " + root.backendState
                         font.family: Theme.font; font.bold: true; font.pixelSize: 13
-                        color: Theme.dark
+                        color: Theme.ink
                     }
                     PlutoButton {
                         text: root.backendState === "Running" ? "Disconnect" : "Connect"
@@ -85,7 +85,7 @@ Scope {
                         Text {
                             visible: root.peers.length === 0
                             text: root.backendState === "Running" ? "No devices found" : "Tailscale is disconnected"
-                            font.family: Theme.font; color: Theme.dark
+                            font.family: Theme.font; color: Theme.ink
                         }
 
                         Repeater {
@@ -94,7 +94,7 @@ Scope {
                                 required property var modelData
                                 width: peerColumn.width
                                 height: 52
-                                color: modelData.online ? Theme.light : Theme.face
+                                color: modelData.online ? Theme.utility : Theme.face
                                 border.width: 1
                                 border.color: Theme.shadow
 
@@ -104,7 +104,7 @@ Scope {
                                     Rectangle {
                                         width: 9; height: 9; radius: 5
                                         color: modelData.online ? Theme.teal : Theme.shadow
-                                        border.width: 1; border.color: Theme.dark
+                                        border.width: 1; border.color: Theme.shadow
                                     }
                                     ColumnLayout {
                                         Layout.fillWidth: true; spacing: 0
@@ -112,13 +112,13 @@ Scope {
                                             Layout.fillWidth: true
                                             text: modelData.name + (modelData.online ? "" : " (offline)")
                                             elide: Text.ElideRight
-                                            font.family: Theme.font; font.bold: true; color: Theme.dark
+                                            font.family: Theme.font; font.bold: true; color: Theme.ink
                                         }
                                         Text {
                                             Layout.fillWidth: true
                                             text: modelData.ip
                                             elide: Text.ElideRight
-                                            font.family: Theme.font; font.pixelSize: 11; color: Theme.dark
+                                            font.family: Theme.font; font.pixelSize: 11; color: Theme.ink
                                         }
                                     }
                                     PlutoButton {

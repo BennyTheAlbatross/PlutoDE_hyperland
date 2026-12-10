@@ -18,3 +18,7 @@ required | JetBrains Mono | shell typography
 required | xdg-desktop-portal-hyprland | Wayland portal integration
 optional | Pavucontrol | full audio settings
 required | Nemo | classic GTK file manager and default folder handler
+required | Neovim 0.12+ | embedded Joplin editor (user configuration and MessagePack UI)
+required | Python 3 and msgpack | embedded Neovim transport and Joplin API bridge
+required | Hypridle and UPower | battery-only idle suspend and battery warning telemetry
+required | libnotify and wl-clipboard | battery notifications and Wayland clipboard integration

@@ -1,18 +1,24 @@
 # PlutoDE Hyprland
 
-Pluto DE is a personal Hyprland and Quickshell desktop derived from the interaction design of PlutoDE i3. It combines Alt-based window controls, ten planetary workspaces, a procedural starfield, a retro grey/teal shell, and Chicago95 application styling.
+Pluto DE is a personal Hyprland and Quickshell desktop derived from the interaction design of PlutoDE i3. It combines Alt-based window controls, ten planetary workspaces, a procedural starfield, a shared desktop shell, and GTK application styling.
 
-**Deployment status:** Phase II's 19 reviewed configuration operations are deployed as independent live copies through `pluto`; transaction `20261208-220125-eb40da6f` is in the recovery journal. Hyprland reloaded successfully. The separate dotfiles adapters are not yet deployed.
+**Deployment status:** The active desktop configuration is managed as independent live copies through the file-level `pluto` workflow. The latest updates include embedded Neovim in Joplin, a themed clipboard applet, smaller shake-to-find cursors, and battery-only idle/critical-power behavior. Independent dotfiles remain in `~/src/dotfiles` and are managed separately. See [deployment and recovery](docs/DEPLOYMENT.md).
+
+**Phase III status:** The native Quickshell launcher and Rofi corrections are deployed. Super+Space opens the Quickshell launcher; Alt+Space remains Rofi. The native launcher has Apps and Config modes, and its default view shows up to three recent applications.
 
 ## Desktop
 
 - Hyprland uses Lua configuration and the dwindle layout; the live machine runs 0.57.2.
-- Quickshell 0.3.2 renders the animated starfield, workspace planets, a 32-pixel top bar, a conditional dock, and the cockpit, calendar, audio, Tailscale, Codex and help interfaces.
+- Quickshell 0.3.2 renders the animated starfield, workspace planets, a 24-pixel top bar, a conditional dock, and the cockpit, calendar, audio, Tailscale, Codex and help interfaces.
+- Alt+P shows/hides a normal floating Joplin window with notebook tabs, a note list and real embedded Neovim using the existing user configuration. Ctrl+Alt+H/L switches between navigation and editing; Ctrl+W stays native to Neovim.
+- Clipboard history uses a themed CopyQ-backed applet. The cursor is 20 px, with a 60 px shake-to-find state.
+- On battery, 15 minutes idle requests suspend; a large warning appears at 5%, with graceful shutdown requested at 2%.
 - Workspaces 1–9 are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto; 10 is Sol. Sol shows the procedural background without a planet.
 - Alt controls navigation, movement, workspaces, fullscreen, floating, resizing, clipboard history and screenshots. See the [hotkey reference](docs/HOTKEYS.md).
-- Appearance values now originate in [`themes/pluto.toml`](themes/pluto.toml). `scripts/pluto_theme.py` renders Quickshell, Hyprland, Rofi, GTK and optional application adapters while preserving the existing grey/teal appearance. Generated outputs are not editable sources.
+- Appearance values now originate in [`themes/pluto.toml`](themes/pluto.toml). `scripts/pluto_theme.py` renders Quickshell, Hyprland, Rofi, GTK and optional application adapters using the active Pluto Neon navy/cyan/violet palette. Generated outputs are not editable sources.
 - Quickshell draws transparent planet assets over a procedural starfield. Hyprpaper runs underneath as a static fallback. Original photographs and generated overlays/renderings are retained.
 - The cockpit groups network, Bluetooth, sound, brightness, media, battery and system actions. Logout uses Hyprland's built-in exit dispatch. Night Light still calls `hyprsunset`, which is not installed; no dependency was added.
+- Alt+Space remains Rofi's direct Apps search. Super+Space opens the native Quickshell launcher with immediate app search, recent applications and a searchable Config list.
 - The deployed dock and file-manager MIME defaults select Nautilus. PlutoYazi opens through separate hotkeys. The optional SDDM theme is installed but inactive: this machine logs in through Ly.
 - **Experience status:** the Pluto spaceship desktop is implemented and active. The phylogenetic visualisation and Tron-inspired navigable world remain proposals. See the [phase roadmap](docs/ROADMAP.md).
 
@@ -56,3 +62,7 @@ The optional `scripts/install-sddm-theme.sh` requires root and replaces SDDM the
 | [Changelog](CHANGELOG.md) | Reviewed project changes and conventions |
 
 The audit documentation distinguishes observed runtime state, source-derived behaviour and proposals from this implementation.
+
+### Appearance: Pluto Neon
+
+The active shell uses the shared navy/cyan/violet palette. Classic and Neon theme sources, generated adapters and cursor assets are retained. See the [design preview](screenshots/pluto-neon-preview.svg) and [coverage, validation and recovery notes](docs/VISUAL_LAYERS.md#pluto-neon-theme--prepared-2026-12-09); dated preparation notes remain as history. The experimental native workspace-drag bridge was rolled back and is disabled, with its source retained for investigation.

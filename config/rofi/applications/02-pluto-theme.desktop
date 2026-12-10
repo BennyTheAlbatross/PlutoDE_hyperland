@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=02 Pluto Theme
+Comment=Choose Pluto Neon or Pluto Classic
+Exec=python3 -c "import os; p=os.path.expanduser('~/plutoDE-hyprland/scripts/switch_theme.py'); os.execvp('python3', ['python3', p])"
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;
+NoDisplay=false

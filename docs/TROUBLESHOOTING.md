@@ -66,7 +66,8 @@ For new functionality, preserve a list of existing feature IDs, entry points and
 | No idle suspend or screen lock | Hypridle isn't started; no selected Wayland locker or lock action |
 | Spectrum never moves | Surface is mapped but no Cava worker was observed; inspect Cava input/config/startup errors without restarting the shell |
 | Wallpaper change seems ignored | Quickshell Bottom background covers Hyprpaper; edit the correct renderer |
-| Rofi Config/Web rows are not first | Check both desktop entries are deployed and run Rofi with `-no-sort`; empty query shows the numbered pinned actions |
+| Rofi Config/Web entries are missing | Check `~/.local/share/applications/plutode/*.desktop` exists and validates; Rofi `drun` does not read entries from `~/.config/rofi/applications` |
+| Rofi Config/Web rows are not first | Check the numbered desktop entry names and the launcher's `-sort` flag; confirm their actual order in Rofi with an empty query |
 | A theme change appears only in some apps | Verify generated outputs with `render --check`, deploy the JSON to `~/.config/plutode/theme.json`, then apply `~/src/dotfiles/scripts/apply_theme.py`; apps may need reopening or a tmux config reload |
 | Panel not visible over fullscreen | Check Top vs Overlay and `allow_new_top_layers_over_existing_fullscreen` |
 | Help text differs from a shortcut | Help.qml and [HOTKEYS.md](HOTKEYS.md) are manual references; update both with binding changes |

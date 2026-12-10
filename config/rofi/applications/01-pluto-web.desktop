@@ -2,7 +2,7 @@
 Type=Application
 Name=01 Pluto Web Search
 Comment=Search the web
-Exec=/bin/sh -c "\\$HOME/.config/rofi/scripts/command-centre.sh web"
+Exec=python3 -c "import os,sys; p=os.path.expanduser('~/.config/rofi/scripts/command-centre.sh'); os.execv(p, [p, sys.argv[1]])" web
 Icon=web-browser
 Terminal=false
 Categories=Network;

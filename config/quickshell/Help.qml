@@ -48,7 +48,7 @@ Scope {
                 height: Math.min(parent.height - 32, 700)
                 color: Theme.face
                 border.width: 3
-                border.color: Theme.dark
+                border.color: Theme.shadow
 
                 ColumnLayout {
                     anchors { fill: parent; margins: 12 }
@@ -57,7 +57,7 @@ Scope {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: 38
-                        color: Theme.teal
+                        color: Theme.selection
                         Text {
                             anchors.centerIn: parent
                             text: "PlutoDE · HOTKEY GUIDE"
@@ -71,7 +71,7 @@ Scope {
                     Text {
                         Layout.fillWidth: true
                         text: "Window controls · launcher · workspaces · system"
-                        color: Theme.dark
+                        color: Theme.ink
                         font.family: Theme.font
                         font.pixelSize: 13
                         horizontalAlignment: Text.AlignHCenter
@@ -87,7 +87,7 @@ Scope {
                             width: guide.availableWidth
                             textFormat: Text.PlainText
                             wrapMode: Text.Wrap
-                            color: Theme.dark
+                            color: Theme.ink
                             font.family: Theme.font
                             font.pixelSize: 14
                             lineHeight: 1.2
@@ -116,13 +116,15 @@ Scope {
                                 "Three-finger horizontal     Switch workspace\n\n" +
                                 "LAUNCHERS & MENUS\n" +
                                 "Alt + Space                 Application launcher\n" +
+                                "Super + Space               Native Pluto app launcher\n" +
                                 "Alt + Shift + F             Open PlutoYazi file manager\n" +
-                                "Alt + Shift + V             Clipboard history\n" +
+                                "Alt + Shift + V             Clipboard applet (j/k, Enter copy)\n" +
                                 "Alt + Shift + H             Toggle this help (click outside to close)\n" +
                                 "Alt + Shift + E             Power menu\n" +
                                 "Super (tap)                 Toggle cockpit / command center\n" +
                                 "Super + Ctrl + Space        Power menu\n" +
-                                "Super + Ctrl + X            Codex menu\n\n" +
+                                "Super + Ctrl + X            Codex menu\n" +
+                                "Alt + P                     Joplin notes (j/k, h/l, / search)\n\n" +
                                 "OVERLAYS & DISPLAY\n" +
                                 "Super + Shift + Enter       Toggle terminal overlay\n" +
                                 "Super + F                   Toggle transparent always-on-top window\n" +
@@ -144,7 +146,7 @@ Scope {
                         Text {
                             Layout.fillWidth: true
                             text: "Alt + Shift + H toggles this guide · click outside to dismiss"
-                            color: Theme.dark
+                            color: Theme.ink
                             font.family: Theme.font
                             font.pixelSize: 12
                             wrapMode: Text.Wrap

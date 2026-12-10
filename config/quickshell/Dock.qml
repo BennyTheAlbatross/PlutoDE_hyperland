@@ -25,18 +25,18 @@ Scope {
             Rectangle {
                 anchors.fill: parent
                 color: Theme.face
-                border.width: 2
-                border.color: Theme.dark
+                border.width: 1
+                border.color: Theme.shadow
 
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 2 }
                     height: 2
-                    color: Theme.light
+                    color: Theme.shadow
                 }
                 Rectangle {
                     anchors { left: parent.left; top: parent.top; bottom: parent.bottom; margins: 2 }
                     width: 2
-                    color: Theme.light
+                    color: Theme.shadow
                 }
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 2 }
@@ -54,17 +54,17 @@ Scope {
                     spacing: 5
 
                     DockButton {
-                        iconSource: "file://" + Quickshell.env("HOME") + "/.local/share/icons/Chicago95/apps/48/utilities-terminal.png"
+                        iconSource: Qt.resolvedUrl("icons/terminal.svg")
                         label: "Terminal"
                         onClicked: Quickshell.execDetached(["alacritty"])
                     }
                     DockButton {
-                        iconSource: "file://" + Quickshell.env("HOME") + "/.local/share/icons/Chicago95/apps/48/web-browser.png"
+                        iconSource: Qt.resolvedUrl("icons/browser.svg")
                         label: "Browser"
                         onClicked: Quickshell.execDetached(["gtk-launch", "brave-browser"])
                     }
                     DockButton {
-                        iconSource: "file://" + Quickshell.env("HOME") + "/.local/share/icons/Chicago95/apps/48/system-file-manager.png"
+                        iconSource: Qt.resolvedUrl("icons/files.svg")
                         label: "This Computer"
                         onClicked: Quickshell.execDetached(["nautilus", "--new-window"])
                     }
